@@ -7,7 +7,18 @@
 <meta name="description" content="Il tavolo da gioco del corso: il mazzo delle sessanta parole, binomio, stese, memory del rovescio.">
 <meta property="og:title" content="Che cosa stiamo guardando"><meta property="og:description" content="Il tavolo da gioco del corso: il mazzo delle sessanta parole, binomio, stese, memory del rovescio."><meta property="og:type" content="website">
 <meta name="robots" content="noindex">
-<style>[hidden]{display:none!important}body{margin:0}</style>
+<style>[hidden]{display:none!important}body{margin:0}
+.card.v .dorso{background:#B3261E;border-color:#7a1a14;background-image:repeating-linear-gradient(45deg,transparent 0 6px,rgba(255,255,255,.12) 6px 7px),repeating-linear-gradient(-45deg,transparent 0 6px,rgba(255,255,255,.12) 6px 7px)}
+.card.v .dorso::after{border-color:rgba(255,255,255,.5)}
+.card.v .faccia{background:#B3261E;color:#fff;border-color:#7a1a14}
+.card.v .faccia::before{background:#fff;opacity:.35}
+.card.v .faccia b{font-family:"Familjen Grotesk",sans-serif;font-weight:600;font-size:clamp(10px,.95vw,12.5px);line-height:1.2;margin-top:6%}
+.card.v .faccia small{color:rgba(255,255,255,.85)}
+.stesa .pesc.v{background:#B3261E;color:#fff;border-color:#7a1a14;font-family:"Familjen Grotesk",sans-serif;font-size:14px}
+.filtro{display:flex;gap:6px}
+.filtro button{font:500 10px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:99px;border:1px solid rgba(27,23,17,.25);background:transparent;cursor:pointer}
+.filtro button.on{background:#B3261E;color:#fff;border-color:#B3261E}
+</style>
 </head>
 <body>
 
@@ -106,6 +117,7 @@ main{position:fixed;inset:0;padding:calc(env(safe-area-inset-top,0px) + 96px) 16
   <div id="modi" role="group" aria-label="Modi di giocare">
     <button class="chip mono on" data-modo="libero" type="button">gira le carte</button>
     <button class="chip mono" data-modo="binomio" type="button">binomio</button>
+    <button class="chip mono" data-modo="vincolo" type="button">binomio del vincolo</button>
     <button class="chip mono" data-modo="tre" type="button">stesa a tre</button>
     <button class="chip mono" data-modo="croce" type="button">croce</button>
     <button class="chip mono" data-modo="memory" type="button">memory del rovescio</button>
@@ -118,6 +130,7 @@ main{position:fixed;inset:0;padding:calc(env(safe-area-inset-top,0px) + 96px) 16
   <section id="tavolo" aria-label="Il tavolo">
     <div class="zona" id="z-chiare"><div class="tit"><span class="mono">quarantaquattro carte chiare · le parole al centro della mappa</span><span class="mono" id="n-chiare"></span></div><div class="griglia" id="g-chiare"></div></div>
     <div class="zona" id="z-scure"><div class="tit"><span class="mono">sedici carte scure · il bordo della mappa</span><span class="mono" id="n-scure"></span></div><div class="griglia scure" id="g-scure"></div></div>
+    <div class="zona" id="z-vincoli"><div class="tit"><span class="mono">carte vincolo · le regole dei vostri brief</span><div class="filtro" role="group" aria-label="Brief"><button type="button" class="on" data-b="E">ellaOne</button><button type="button" class="on" data-b="S">Save the Children</button></div></div><div class="griglia" id="g-vincoli"></div></div>
     <div class="zona" id="z-memory" hidden><div class="tit"><span class="mono">trentadue carte · sedici coppie: ogni parola scura è il rovescio di una chiara</span><span class="mono" id="n-memory"></span></div><div class="griglia" id="g-memory"></div></div>
   </section>
 
@@ -157,6 +170,9 @@ main{position:fixed;inset:0;padding:calc(env(safe-area-inset-top,0px) + 96px) 16
   /* le sedici scure, ognuna con il suo rovescio chiaro */
   const SCURE=[["Surveillance","tog","Care"],["Data extraction","bod","Bodies"],["Deepfake","wor","Truth"],["Post-truth","wor","Collective memories"],["Profiling","bod","Identities"],["Desire engineering","des","Desire"],["Disorientation","sen","Enchantment"],["Simulation","sen","Play"],["Hallucination","sen","Imagination"],["Hyperobjects","wor","Ecosystems"],["Technographies","sen","Sensitivity"],["Hyper production","des","Multiple temporalities"],["Biohacking","bod","Cyborg"],["Mob / Herd","tog","Togetherness"],["Xenophobia","tog","Foreigner"],["Conspiracy","wor","Counter-narratives"]];
   const PIL=Object.fromEntries(CHIARE.map(c=>[c[0],c[1]]));
+  const VINCOLI=[["È un medicinale: nessun claim fuori dal foglio illustrativo","E"],["Dicitura obbligatoria: «È un medicinale. Leggere attentamente il foglio illustrativo»","E"],["Non ci si rivolge prevalentemente ai minori","E"],["Mai presentarla come metodo da usare sempre","E"],["Nessun confronto con altri prodotti","E"],["Meta e TikTok limitano gli annunci sui contraccettivi","E"],["Ogni messaggio sul prodotto va autorizzato dal Ministero della Salute","E"],["Il tono è semplice e non giudicante","E"],
+    ["Niente allarmismo e niente eco-ansia","S"],["Niente azioni provocatorie stile Extinction Rebellion","S"],["Nessuna raccolta fondi","S"],["Budget da no profit: azioni modulari e replicabili","S"],["Niente IA fotorealistica con bambini","S"],["Meta blocca le sponsorizzate sui temi sociali","S"],["La scuola ha già mille priorità: niente lavoro in più","S"],["Due pubblici: ragazzi di 11-19 anni e docenti","S"],["Almeno sei mesi di campagna, con un lancio e dei rilanci","S"]];
+  let BRIEF={E:true,S:true};
   const mesc=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
 
   /* ---------- suono ---------- */
@@ -167,47 +183,54 @@ main{position:fixed;inset:0;padding:calc(env(safe-area-inset-top,0px) + 96px) 16
   function carta(w,p,scura,onClick){const c=document.createElement('button');c.type='button';c.className='card'+(scura?' s':'');c.style.setProperty('--c',COL[p]);c.dataset.w=w;c.dataset.p=p;c.dataset.s=scura?1:0;c.setAttribute('aria-label',w+(scura?', carta scura':''));
     c.innerHTML=`<div class="in"><div class="f dorso"></div><div class="f faccia"><small>${scura?'rovescio · ':''}${NOME[p]}</small><b>${w}</b><small>${scura?'il bordo della mappa':'Ecologies of Perception'}</small></div></div>`;
     c.addEventListener('click',()=>onClick(c));return c}
+  function cartaV(w,b){const c=document.createElement('button');c.type='button';c.className='card v';c.dataset.w=w;c.dataset.v=1;c.dataset.b=b;c.setAttribute('aria-label','carta vincolo: '+w);
+    c.innerHTML=`<div class="in"><div class="f dorso"></div><div class="f faccia"><small>vincolo · ${b==='E'?'ellaOne':'Save the Children'}</small><b>${w}</b><small>la regola del gioco</small></div></div>`;
+    c.addEventListener('click',()=>clicCarta(c));return c}
+  function posaVincoli(){const g=$('#g-vincoli');g.innerHTML='';mesc(VINCOLI).filter(([w,b])=>BRIEF[b]).forEach(([w,b],k)=>{const c=cartaV(w,b);c.style.animationDelay=(k*.02)+'s';g.appendChild(c)})}
   function gira(c,su){if(su===undefined)su=!c.classList.contains('up');if(su&&!c.classList.contains('up')){c.classList.toggle('rov',Math.random()<.2)}c.classList.toggle('up',su);tocco()}
 
   let modo='libero', stesaAttesa=[], pescate=[];
   function posaTavolo(){const gc=$('#g-chiare'),gs=$('#g-scure');gc.innerHTML='';gs.innerHTML='';let k=0;
     mesc(CHIARE).forEach(([w,p])=>{const c=carta(w,p,false,clicCarta);c.style.animationDelay=(k++*.012)+'s';gc.appendChild(c)});
     mesc(SCURE).forEach(([w,p])=>{const c=carta(w,p,true,clicCarta);c.style.animationDelay=(k++*.012)+'s';gs.appendChild(c)});
-    $('#n-chiare').textContent='44';$('#n-scure').textContent='16';pescate=[];mostraStesa()}
+    $('#n-chiare').textContent='44';$('#n-scure').textContent='16';posaVincoli();pescate=[];mostraStesa()}
   function clicCarta(c){
     if(modo==='libero'){gira(c);mostraLettura(c);return}
     if(modo==='memory'){clicMemory(c);return}
     // nelle stese: la carta toccata entra nella stesa se la stesa aspetta quel tipo
-    if(!stesaAttesa.length)return; const vuole=stesaAttesa[0]; const tipo=c.dataset.s==='1'?'s':'c';
-    if(vuole!=='x'&&vuole!==tipo){ $('#esito').textContent= vuole==='s'?'Adesso tocca a una carta scura.':'Adesso tocca a una carta chiara.'; return }
+    if(!stesaAttesa.length)return; const vuole=stesaAttesa[0]; const tipo=c.dataset.v==='1'?'v':c.dataset.s==='1'?'s':'c';
+    const ok=vuole==='x'||vuole===tipo||(vuole==='m'&&tipo!=='v');
+    if(!ok){ $('#esito').textContent= vuole==='s'?'Adesso tocca a una carta scura.':vuole==='v'?'Adesso tocca a una carta vincolo, quelle rosse.':vuole==='m'?'Adesso tocca a una carta del mazzo, chiara o scura.':'Adesso tocca a una carta chiara.'; return }
     if(c.classList.contains('up'))return; stesaAttesa.shift(); gira(c,true); c.classList.add('presa'); pescate.push(c); mostraStesa();
     if(!stesaAttesa.length) chiusaStesa();
   }
-  function pescaCaso(tipo){const pool=$$((tipo==='s'?'#g-scure':tipo==='c'?'#g-chiare':'#tavolo')+' .card:not(.up)');const c=pool[Math.floor(Math.random()*pool.length)];if(c){c.scrollIntoView({block:'nearest',behavior:CALMO?'auto':'smooth'});clicCarta(c)}}
-  function mostraStesa(){const s=$('#stesa');s.innerHTML='';pescate.forEach((c,i)=>{const d=document.createElement('span');d.className='pesc'+(c.dataset.s==='1'?' s':'')+(c.classList.contains('rov')?' rov':'');d.style.setProperty('--c',COL[c.dataset.p]);d.innerHTML=c.dataset.w+(POS[modo]&&POS[modo][i]?'<small>'+POS[modo][i]+'</small>':'')+(c.classList.contains('rov')?'<small>capovolta</small>':'');s.appendChild(d)})}
-  function mostraLettura(c){const w=c.dataset.w,p=c.dataset.p,s=c.dataset.s==='1';const rov=SCURE.find(x=>x[0]===w);const dritto=SCURE.find(x=>x[2]===w);
+  function pescaCaso(tipo){const sel=tipo==='s'?'#g-scure':tipo==='c'?'#g-chiare':tipo==='v'?'#g-vincoli':tipo==='m'?'#g-chiare, #g-scure':'#g-chiare, #g-scure, #g-vincoli';const pool=$$(sel.split(', ').map(x=>x+' .card:not(.up)').join(', '));const c=pool[Math.floor(Math.random()*pool.length)];if(c){c.scrollIntoView({block:'nearest',behavior:CALMO?'auto':'smooth'});clicCarta(c)}}
+  function mostraStesa(){const s=$('#stesa');s.innerHTML='';pescate.forEach((c,i)=>{const d=document.createElement('span');d.className='pesc'+(c.dataset.v==='1'?' v':'')+(c.dataset.s==='1'?' s':'')+(c.classList.contains('rov')?' rov':'');d.style.setProperty('--c',c.dataset.v==='1'?'#B3261E':COL[c.dataset.p]);d.innerHTML=c.dataset.w+(POS[modo]&&POS[modo][i]?'<small>'+POS[modo][i]+'</small>':'')+(c.classList.contains('rov')?'<small>capovolta</small>':'');s.appendChild(d)})}
+  function mostraLettura(c){if(c.dataset.v==='1'){$('#esito').innerHTML=c.classList.contains('up')?`Carta vincolo · <b>${c.dataset.b==='E'?'ellaOne':'Save the Children'}</b><br>${c.dataset.w}`:'';return}const w=c.dataset.w,p=c.dataset.p,s=c.dataset.s==='1';const rov=SCURE.find(x=>x[0]===w);const dritto=SCURE.find(x=>x[2]===w);
     $('#esito').innerHTML=c.classList.contains('up')?`<b>${w}</b> · ${NOME[p]}${s?' · bordo della mappa':''}${c.classList.contains('rov')?' · <b>capovolta</b>: si legge al contrario':''}${rov?`<br>Rovescio di <b>${rov[2]}</b>.`:dritto?`<br>Il suo rovescio è <b>${dritto[0]}</b>.`:''}`:''}
 
-  const POS={binomio:['chiara','scura'],tre:['da dove veniamo','dove siamo','dove potremmo andare'],croce:['al centro','sopra','sotto','a sinistra','a destra']};
+  const POS={vincolo:['dal mazzo','il vincolo'],binomio:['chiara','scura'],tre:['da dove veniamo','dove siamo','dove potremmo andare'],croce:['carta chiara','carta scura','carta vincolo','a scelta']};
   const REGOLE={
     libero:{t:'Gira le carte',x:'Tocca una carta per girarla. Le chiare sono le parole che il design vuole coltivare, le scure sono le mediazioni che ci lavorano addosso. Una carta su cinque esce capovolta: si legge al contrario.',p:[]},
     binomio:{t:'Il binomio fantastico',x:'Una carta chiara e una scura, lontane per costruzione. Il gruppo inventa una cosa che le tiene insieme, un oggetto, un servizio, un rito, una campagna, e la disegna su un A3 con un titolo. Venticinque minuti, poi un minuto per presentarla.',p:[['Pesca il binomio','auto'],['Scelgo io le carte','mano']],att:['c','s']},
-    tre:{t:'Stesa a tre',x:'Tre carte in fila: da dove veniamo, dove siamo, dove potremmo andare. Il gruppo racconta la storia che le tiene insieme, poi scrive dieci istruzioni per vederla, da dare a un altro gruppo.',p:[['Pesca tre carte','auto'],['Scelgo io','mano']],att:['x','x','x']},
-    croce:{t:'La croce',x:'Una carta al centro e quattro intorno. È già la forma della stesa finale: la parola chiave e le parole che le appartengono. Almeno una delle quattro è scura.',p:[['Pesca la croce','auto'],['Scelgo io','mano']],att:['c','x','x','x','s']},
+    vincolo:{t:'Il binomio del vincolo',x:'Una carta del mazzo, chiara o scura, e una carta vincolo del vostro brief. In quindici minuti la coppia inventa una cosa che tiene insieme le due carte e rispetta il vincolo. Tre giri. Scegliete in basso a quale brief appartengono i vincoli.',p:[['Pesca il binomio','auto'],['Scelgo io le carte','mano']],att:['m','v']},
+    tre:{t:'Stesa a tre',x:'Tre carte in fila: da dove veniamo, dove siamo, dove potremmo andare. Il gruppo racconta la storia che le tiene insieme, poi scrive dieci istruzioni per vederla, da dare a un altro gruppo.',p:[['Pesca tre carte','auto'],['Scelgo io','mano']],att:['m','m','m']},
+    croce:{t:'La croce',x:'Al centro scrivete il vostro insight su un foglio. Intorno quattro carte: una chiara, una scura, una vincolo e una a scelta. Ogni croce è un territorio di concept.',p:[['Pesca la croce','auto'],['Scelgo io','mano']],att:['c','s','v','x']},
     memory:{t:'Memory del rovescio',x:'Trentadue carte coperte. Ogni parola scura è il rovescio di una chiara: Truth e post-truth, Play e simulation, Care e surveillance. Si girano due carte alla volta. La coppia resta scoperta e la classe dice in una frase perché sono la stessa cosa vista da due lati.',p:[['Nuova partita','memory']]}
   };
   function setModo(m){modo=m;$$('#modi [data-modo]').forEach(b=>b.classList.toggle('on',b.dataset.modo===m));const r=REGOLE[m];$('#r-tit').textContent=r.t;$('#r-txt').textContent=r.x;$('#esito').textContent='';
     const P=$('#r-porte');P.innerHTML='';r.p.forEach(([t,a],i)=>{const b=document.createElement('button');b.type='button';b.className='porta'+(i?' vuota':'');b.textContent=t;b.addEventListener('click',()=>azione(a));P.appendChild(b)});
-    const mem=m==='memory';$('#z-memory').hidden=!mem;$('#z-chiare').hidden=mem;$('#z-scure').hidden=mem;
-    if(mem){nuovaMemory()} else {$$('#g-chiare .card.up, #g-scure .card.up').forEach(c=>c.classList.remove('up','rov','presa'));pescate=[];stesaAttesa=r.att?r.att.slice():[];mostraStesa();if(r.att)$('#esito').textContent=m==='binomio'?'Tocca «Pesca il binomio», oppure scegli tu: prima una chiara, poi una scura.':'Pesca, oppure tocca le carte che vuoi.'}}
+    const mem=m==='memory';$('#z-memory').hidden=!mem;$('#z-chiare').hidden=mem;$('#z-scure').hidden=mem;$('#z-vincoli').hidden=mem;
+    if(mem){nuovaMemory()} else {$$('#g-chiare .card.up, #g-scure .card.up, #g-vincoli .card.up').forEach(c=>c.classList.remove('up','rov','presa'));pescate=[];stesaAttesa=r.att?r.att.slice():[];mostraStesa();if(r.att)$('#esito').textContent=m==='vincolo'?'Tocca «Pesca il binomio», oppure scegli tu: prima una carta del mazzo, poi una rossa.':m==='binomio'?'Tocca «Pesca il binomio», oppure scegli tu: prima una chiara, poi una scura.':'Pesca, oppure tocca le carte che vuoi.'}}
   function azione(a){const r=REGOLE[modo];if(a==='memory'){nuovaMemory();return}
-    $$('#g-chiare .card.up, #g-scure .card.up').forEach(c=>c.classList.remove('up','rov','presa'));pescate=[];stesaAttesa=r.att.slice();mostraStesa();
+    $$('#g-chiare .card.up, #g-scure .card.up, #g-vincoli .card.up').forEach(c=>c.classList.remove('up','rov','presa'));pescate=[];stesaAttesa=r.att.slice();mostraStesa();
     if(a==='auto'){let i=0;const seq=r.att.slice();(function next(){if(!seq.length)return;const t=seq.shift();setTimeout(()=>{pescaCaso(t);next()},i++?650:0)})()}
     else $('#esito').textContent='Tocca le carte sul tavolo, nell\'ordine.'}
   function chiusaStesa(){bene();const ws=pescate.map(c=>c.dataset.w);let t='';
     if(modo==='binomio')t=`<b>${ws[0]}</b> e <b>${ws[1]}</b>. Che cosa le tiene insieme? Venticinque minuti.`;
+    if(modo==='vincolo')t=`<b>${ws[0]}</b> dentro il vincolo <b>${ws[1]}</b>. Che cosa le tiene insieme? Quindici minuti.`;
     if(modo==='tre')t=`Da <b>${ws[0]}</b>, attraverso <b>${ws[1]}</b>, verso <b>${ws[2]}</b>. Raccontate la storia.`;
-    if(modo==='croce')t=`<b>${ws[0]}</b> al centro. Intorno ${ws.slice(1).join(', ')}. Questa è la vostra stesa.`;
+    if(modo==='croce')t=`Intorno al vostro insight: ${ws.join(', ')}. Questo è un territorio.`;
     if(pescate.some(c=>c.classList.contains('rov')))t+=' Una carta è capovolta: si legge al contrario.';
     $('#esito').innerHTML=t}
 
@@ -236,6 +259,7 @@ main{position:fixed;inset:0;padding:calc(env(safe-area-inset-top,0px) + 96px) 16
     if(k==='b')setModo('binomio');else if(k==='t')setModo('tre');else if(k==='c')setModo('croce');else if(k==='m')setModo('memory');else if(k==='r')$('#mescola').click();
     else if(e.key===' '){e.preventDefault();tid?fermaT():avviaT()}
     else if(e.key==='Enter'&&REGOLE[modo].att){azione('auto')}});
+  $$('.filtro button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.b;const altri=Object.keys(BRIEF).filter(x=>x!==k&&BRIEF[x]);if(BRIEF[k]&&!altri.length)return;BRIEF[k]=!BRIEF[k];b.classList.toggle('on',BRIEF[k]);posaVincoli()}));
   posaTavolo();setModo('libero');
 })();
 </script>
