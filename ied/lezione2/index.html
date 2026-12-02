@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lezione 2 · Brief e vincoli</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Familjen+Grotesk:wght@400;500;600&family=DM+Mono:wght@500&display=swap">
+<style>
+:root{--carta:#F7F1E4;--ink:#1B1711;--sen:#E3A63A;--bod:#E25A3F;--des:#C8457F;--wor:#3F72C4;--tog:#3EA377;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--carta);color:var(--ink);font-family:"Familjen Grotesk",system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto}
+.bar{height:6px;background:linear-gradient(90deg,var(--sen),var(--bod),var(--des),var(--wor),var(--tog))}
+.mono{font:500 11px/1.4 "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+header{display:grid;grid-template-columns:1fr auto;gap:24px;padding:22px clamp(18px,4vw,48px) 10px;align-items:start}
+header .mono{opacity:.65;margin-bottom:8px}
+h1{font-family:Marcellus,serif;font-weight:400;font-size:clamp(34px,5vw,72px);line-height:1.02}
+.q{font-size:clamp(18px,2.1vw,28px);line-height:1.3;max-width:34em;margin-top:12px}
+.qr{text-align:center;background:#fff;padding:12px;border-radius:14px;box-shadow:0 10px 30px -18px rgba(0,0,0,.5)}
+.qr #qr{width:260px;height:260px}
+.qr #qr img,.qr #qr canvas{width:260px!important;height:260px!important}
+.qr{cursor:pointer}
+#grande{position:fixed;inset:0;background:rgba(247,241,228,.97);z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;cursor:pointer}
+#grande.on{display:flex}
+#grande #qr2 img,#grande #qr2 canvas{width:min(70vh,80vw)!important;height:min(70vh,80vw)!important}
+#grande .mono{font-size:clamp(14px,2vw,24px);opacity:.85}
+.qr .mono{opacity:.8;margin-top:8px;font-size:10px}
+main{position:relative;overflow:auto;padding:10px clamp(18px,4vw,48px)}
+.muro{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+.foglio{background:#fff;border-radius:12px;padding:12px 14px;max-width:420px;font-size:clamp(15px,1.4vw,20px);line-height:1.35;border-top:5px solid var(--c);box-shadow:0 8px 20px -14px rgba(0,0,0,.5);animation:in .6s cubic-bezier(.2,.8,.2,1.2) both}
+.foglio small{display:block;font:500 10px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.55;margin-top:6px}
+.foglio.claude{background:var(--ink);color:var(--carta);border-top-color:var(--sen)}
+@keyframes in{from{opacity:0;transform:translateY(16px) scale(.9)}}
+.nuvola{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;justify-content:center;padding:20px 0}
+.nuvola span{font-family:Marcellus,serif;line-height:1;transition:font-size .4s;animation:in .6s both}
+.carte{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:Marcellus,serif;font-size:clamp(14px,1.3vw,19px);padding:8px 0 16px;border-bottom:1px dashed rgba(27,23,17,.25);margin-bottom:12px}
+.carte .s{font-family:"DM Mono",monospace;font-size:.75em;letter-spacing:.06em;text-transform:lowercase;background:var(--ink);color:var(--carta);padding:3px 6px;border-radius:4px}
+.pesca{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.coppia{display:flex;gap:8px;align-items:center;font-family:Marcellus,serif;font-size:clamp(18px,2vw,28px);background:#fff;border-radius:12px;padding:10px 14px;animation:in .5s both}
+.coppia .s{font-family:"DM Mono",monospace;font-size:.7em;text-transform:lowercase;background:var(--ink);color:var(--carta);padding:4px 8px;border-radius:5px}
+.btn{font:600 15px "Familjen Grotesk",sans-serif;background:var(--ink);color:var(--carta);border:0;border-radius:10px;padding:11px 15px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.v{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+footer{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px clamp(18px,4vw,48px) 14px;border-top:1px solid rgba(27,23,17,.12)}
+footer .sx{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.timer{font-family:Marcellus,serif;font-size:34px;font-variant-numeric:tabular-nums;min-width:3.4em}
+.passi{display:flex;gap:4px}
+.passi i{width:22px;height:6px;border-radius:3px;background:rgba(27,23,17,.15);cursor:pointer}
+.passi i.ora{background:var(--ink)}
+.passi i.fatto{background:rgba(27,23,17,.45)}
+#n{opacity:.6}
+@media (max-width:760px){header{grid-template-columns:1fr}.qr{display:none}body{overflow:auto}}
+
+/* layout v2: a sinistra domanda e parole subito sotto, a destra il QR grande */
+body{grid-template-columns:1fr minmax(300px,30vw);grid-template-rows:auto auto 1fr auto}
+.bar{grid-column:1/3}
+header{grid-column:1;grid-row:2;grid-template-columns:1fr;padding-bottom:4px}
+header .qr{position:fixed;right:clamp(18px,2.5vw,36px);top:50%;transform:translateY(-55%);width:min(28vw,46vh);padding:16px}
+header .qr #qr,header .qr #qr img,header .qr #qr canvas{width:100%!important;height:auto!important;aspect-ratio:1}
+header .qr .mono{font-size:13px}
+main{grid-column:1;grid-row:3;padding-top:0}
+footer{grid-column:1/3;grid-row:4}
+h1{font-size:clamp(30px,4vw,60px)}
+.q{font-size:clamp(18px,1.9vw,26px);margin-top:8px}
+.nuvola{justify-content:flex-start;gap:10px 30px;padding:14px 0}
+.foglio{font-size:clamp(18px,1.8vw,26px);max-width:520px}
+@media (max-width:760px){body{grid-template-columns:1fr}header .qr{display:none}}
+
+/* rete di parole */
+.rete{position:relative;width:100%;height:min(62vh,640px)}
+.rete svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rete line{stroke-width:2;opacity:.55;stroke-dasharray:600;stroke-dashoffset:600;animation:traccia 1.6s ease forwards}
+@keyframes traccia{to{stroke-dashoffset:0}}
+.rete .hub{position:absolute;transform:translate(-50%,-50%);font:600 clamp(13px,1.2vw,17px)/1 "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--c);padding:9px 13px;border-radius:99px;white-space:nowrap;animation:in .6s both;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
+.rete .w{position:absolute;transform:translate(-50%,-50%);font-family:Marcellus,serif;color:var(--c);white-space:nowrap;line-height:1;animation:in .7s both;text-shadow:0 0 12px var(--carta),0 0 4px var(--carta)}
+
+/* carte del mazzo grandi, leggibili dal fondo dell'aula */
+.carte{gap:8px 22px;font-size:clamp(22px,2.3vw,38px);line-height:1.25;padding:6px 0 18px}
+.carte span{white-space:nowrap}
+.carte .s{font-size:.72em;padding:4px 9px;border-radius:6px}
+
+.domande{list-style:none;counter-reset:d;display:flex;flex-direction:column;gap:22px;padding:10px 0;max-width:30em}
+.domande li{counter-increment:d;font-family:Marcellus,serif;font-size:clamp(26px,3vw,46px);line-height:1.15;display:grid;grid-template-columns:1.2em 1fr;gap:14px;animation:in .7s both}
+.domande li:nth-child(2){animation-delay:.25s}.domande li:nth-child(3){animation-delay:.5s}
+.domande li::before{content:counter(d);color:var(--bod)}
+</style></head><body>
+<div class="bar"></div>
+<header>
+  <div><div class="mono" id="occh"></div><h1 id="tit"></h1><p class="q" id="q"></p></div>
+  <div class="qr"><div id="qr"></div><div class="mono">Tocca per ingrandire<br>mauragancitano.com/ied/lezione2/tu.html</div></div>
+</header>
+<main id="main"></main>
+<div id="grande"><div id="qr2"></div><div class="mono">mauragancitano.com/ied/lezione2/tu.html</div></div>
+<footer>
+  <div class="sx"><button class="btn v" id="prev" type="button">←</button><button class="btn" id="next" type="button">Avanti →</button><div class="passi" id="passi"></div><span class="mono" id="n"></span></div>
+  <div class="sx"><span class="timer" id="timer"></span><button class="btn v" id="tbtn" type="button" hidden>Avvia</button><a class="btn v" href="../tavolo.html" target="_blank">Tavolo</a><a class="btn v" href="../" target="_blank">Il corso</a></div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="passi.js?v=l2a"></script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const COL=['var(--sen)','var(--bod)','var(--des)','var(--wor)','var(--tog)'];
+  const R={},F={};PASSI.forEach(p=>R[p.id]=[]);const visti=new Set();let i=0;
+  try{i=Math.max(0,Math.min(PASSI.length-1,+localStorage.getItem('l2-i')||0))}catch(e){}
+  try{new QRCode($('#qr'),{text:'https://mauragancitano.com/ied/lezione2/tu.html',width:520,height:520,colorDark:'#1B1711',colorLight:'#ffffff'})}catch(e){}
+  try{new QRCode($('#qr2'),{text:'https://mauragancitano.com/ied/lezione2/tu.html',width:900,height:900,colorDark:'#1B1711',colorLight:'#F7F1E4'})}catch(e){}
+  $('.qr').onclick=()=>$('#grande').classList.add('on');$('#grande').onclick=()=>$('#grande').classList.remove('on');
+  const pas=$('#passi');PASSI.forEach((p,k)=>{const b=document.createElement('i');b.title=p.tit;b.onclick=()=>vai(k);pas.appendChild(b)});
+  let pescati={};
+  function pesca(n,da){const a=da.slice(),o=[];while(o.length<n){o.push(a.splice(Math.floor(Math.random()*a.length),1)[0])}return o}
+  function render(){const p=PASSI[i];const m=$('#main');m.innerHTML='';
+    if(p.mazzo){const c=document.createElement('div');c.className='carte';c.innerHTML=CHIARE.map(w=>`<span>${w}</span>`).join('')+SCURE.map(w=>`<span class="s">${w}</span>`).join('');m.appendChild(c)}
+    if(p.binomio||p.oracolo){const box=document.createElement('div');box.className='pesca';const b=document.createElement('button');b.className='btn';b.type='button';b.textContent=p.binomio?'Pesca un binomio':'Pesca tre carte';
+      b.onclick=()=>{const d=document.createElement('div');d.className='coppia';if(p.binomio){const[c]=pesca(1,CHIARE),[s]=pesca(1,SCURE);d.innerHTML=`<span>${c}</span>+<span class="s">${s}</span>`}else{const t=pesca(3,CHIARE.concat(SCURE));d.innerHTML=t.map((w,k)=>`<span class="${SCURE.includes(w)?'s':''}">${w}</span>`).join(' · ')}box.appendChild(d)};box.appendChild(b);m.appendChild(box)}
+    if(p.tavolo){const a=document.createElement('a');a.className='btn';a.href='../tavolo.html';a.target='_blank';a.textContent='Apri il memory sul tavolo';a.style.marginBottom='14px';m.appendChild(a)}
+    if(p.domande){const d=document.createElement('ol');d.className='domande';d.innerHTML=p.domande.map(x=>`<li>${x}</li>`).join('');m.appendChild(d)}
+    const zona=document.createElement('div');zona.id='zona';m.appendChild(zona);disegna()}
+  function disegna(){const p=PASSI[i],z=$('#zona');if(!z)return;const rr=R[p.id];
+    if(p.tipo==='nuvola'){const cnt={};rr.forEach(r=>{if(r.claude)return;const w=r.t.trim().toLowerCase();cnt[w]=(cnt[w]||0)+1});const max=Math.max(1,...Object.values(cnt));
+      if(F[p.id]&&F[p.id].length){reteDi(z,F[p.id],cnt,max)}
+      else{z.className='nuvola';z.innerHTML=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([w,n],k)=>`<span style="font-size:${30+70*n/max}px;color:${COL[k%5]}">${esc(w)}</span>`).join('')||'<span class="mono" style="opacity:.5">Aspetto le vostre parole…</span>'}}
+    else if(p.tipo==='frasi'){z.className='muro';z.innerHTML=rr.map((r,k)=>`<div class="foglio${r.claude?' claude':''}" style="--c:${COL[k%5]}">${esc(r.t)}<small>${r.claude?'Claude':esc(r.g||'')}</small></div>`).join('')||'<span class="mono" style="opacity:.5">Aspetto le vostre risposte…</span>'}
+    else{z.className='';z.innerHTML=''}
+    $('#n').textContent=rr.filter(r=>!r.claude).length?rr.filter(r=>!r.claude).length+' risposte':''}
+  function reteDi(z,fam,cnt,max){z.className='rete';z.innerHTML='';const W=z.clientWidth||900,H=z.clientHeight||520;const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');z.appendChild(svg);
+    const usate=new Set();const n=fam.length;const cx=W/2,cy=H/2,RX=W*0.30,RY=H*0.30;
+    fam.forEach((f,k)=>{const col=COL[k%5];const a=-Math.PI/2+k*2*Math.PI/n+(n===2?Math.PI/2:0);const hx=n===1?cx:cx+Math.cos(a)*RX,hy=n===1?cy:cy+Math.sin(a)*RY;
+      const parole=f.w.map(w=>w.toLowerCase()).filter(w=>cnt[w]||f.tutte);parole.forEach(w=>usate.add(w));
+      parole.forEach((w,j)=>{const b=a+(j-(parole.length-1)/2)*0.62+Math.PI*0.0;const rr=Math.min(W,H)*0.17+((j%2)*22);const wx=hx+Math.cos(b+(n===1?0:0))*rr*(n===1?1.6:1)*(j%2?1:1.15),wy=hy+Math.sin(b)*rr*0.75;
+        const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',hx);l.setAttribute('y1',hy);l.setAttribute('x2',wx);l.setAttribute('y2',wy);l.setAttribute('stroke',getComputedStyle(document.documentElement).getPropertyValue(col.slice(4,-1))||'#999');l.style.animationDelay=(k*.3+j*.08)+'s';svg.appendChild(l);
+        const s=document.createElement('span');s.className='w';s.style.left=wx+'px';s.style.top=wy+'px';s.style.setProperty('--c',col);s.style.fontSize=(24+40*(cnt[w]||1)/max)+'px';s.style.animationDelay=(.3+k*.3+j*.08)+'s';s.textContent=w;z.appendChild(s)});
+      const hb=document.createElement('span');hb.className='hub';hb.style.left=hx+'px';hb.style.top=hy+'px';hb.style.setProperty('--c',col);hb.style.animationDelay=(k*.3)+'s';hb.textContent=f.n;z.appendChild(hb)});
+    // collegamenti tra famiglie
+    (fam.ponti||[]).forEach(()=>{});
+    const resto=Object.keys(cnt).filter(w=>!usate.has(w));resto.forEach((w,j)=>{const s=document.createElement('span');s.className='w';s.style.left=(60+j*140)%W+'px';s.style.top=(H-20)+'px';s.style.setProperty('--c','#6E6A62');s.style.fontSize='22px';s.textContent=w;z.appendChild(s)})}
+  function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+  function vai(k,manda1=true){i=Math.max(0,Math.min(PASSI.length-1,k));const p=PASSI[i];
+    $('#occh').textContent=`Lezione 2 · Brief e vincoli · ${p.ora} · ${i+1} di ${PASSI.length}`;$('#tit').textContent=p.tit;$('#q').textContent=p.q;
+    [...pas.children].forEach((b,k)=>{b.className=k===i?'ora':k<i?'fatto':''});
+    try{localStorage.setItem('l2-i',i)}catch(e){}
+    setTimer(p.timer||0);render();if(manda1)manda({k:'s',s:p.id}).catch(()=>{})}
+  // tempo
+  let tot=0,resta=0,tid=null;const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  function setTimer(m){clearInterval(tid);tid=null;tot=resta=m*60;$('#tbtn').hidden=!m;$('#tbtn').textContent='Avvia';$('#timer').textContent=m?fmt(resta):''}
+  $('#tbtn').onclick=()=>{if(tid){clearInterval(tid);tid=null;$('#tbtn').textContent='Riprendi';return}tid=setInterval(()=>{resta--;$('#timer').textContent=fmt(Math.max(0,resta));if(resta<=0){clearInterval(tid);tid=null;$('#tbtn').textContent='Fine'}},1000);$('#tbtn').textContent='Ferma'};
+  $('#prev').onclick=()=>vai(i-1);$('#next').onclick=()=>vai(i+1);
+  document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')vai(i+1);if(e.key==='ArrowLeft')vai(i-1);if(e.key===' '&&!$('#tbtn').hidden){e.preventDefault();$('#tbtn').click()}if(e.key==='q'||e.key==='Q')$('#grande').classList.toggle('on');if(e.key==='f'||e.key==='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(x){}}});
+  ascolta((o,m)=>{if(visti.has(m.id))return;visti.add(m.id);if(o.k==='f'&&R[o.s]){F[o.s]=o.fam;if(o.s===PASSI[i].id)disegna();return}if((o.k==='r'||o.k==='c')&&R[o.s]){R[o.s].push({t:String(o.t||''),g:String(o.g||''),claude:o.k==='c'});if(o.s===PASSI[i].id)disegna()}});
+  vai(i,false);
+})();
+</script></body></html>
