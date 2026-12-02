@@ -35,3 +35,11 @@
 .eser .esempio p+p{margin-top:6px}
 .eser .fine{background:var(--c);color:#fff;border-radius:14px;padding:12px 16px;margin-top:16px;font-weight:500}
 .eser .nota{font-size:14px;color:#6E6A62;margin-top:8px}
+.fig .perc{border-collapse:separate;border-spacing:5px;font-size:13px}
+.fig .perc th{font:500 10px "DM Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#6E6A62;vertical-align:bottom;padding:0 2px 4px;max-width:86px;line-height:1.25;font-weight:500}
+.fig .perc td.g{font:400 17px Marcellus,serif;padding-right:10px;white-space:nowrap;text-align:left}
+.fig .perc td.s{width:78px;height:34px;border-radius:8px;text-align:center;font:500 10px "DM Mono",monospace;text-transform:uppercase}
+.fig .perc td.f{background:var(--gc);color:#fff}
+.fig .perc td.m{background:repeating-linear-gradient(45deg,#fff,#fff 6px,#F2ECDF 6px,#F2ECDF 12px);border:2px solid var(--gc);color:#1B1711}
+.fig .perc td.d{background:#F2ECDF;color:#9a948a}
+.fig .legenda{flex-basis:100%;text-align:center;font-size:13px;color:#6E6A62}
