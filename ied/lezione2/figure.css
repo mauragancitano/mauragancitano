@@ -54,3 +54,17 @@
 .fig .passaggi{flex-basis:100%;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .fig .passaggi span{font:500 12px "DM Mono",monospace;background:#F2ECDF;border-radius:99px;padding:6px 12px}
 .fig .passaggi span.si{background:var(--c,#3F72C4);color:#fff}
+.fig .m6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
+.fig .m6 div{background:#FFF6C9;border-radius:12px;padding:12px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.fig .m6 b{display:block;font:400 18px/1.15 Marcellus,serif;margin-bottom:6px}
+.fig .m6 p{font-size:13.5px;line-height:1.35;margin:0}
+.fig .m6 small{font:500 10px "DM Mono",monospace;color:#8a6d00}
+@media(max-width:640px){.fig .m6{grid-template-columns:1fr 1fr}}
+.prima-dopo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.prima-dopo div{border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.4}
+.prima-dopo .p{background:#F2ECDF;color:#6E6A62;text-decoration:line-through;text-decoration-color:rgba(0,0,0,.25)}
+.prima-dopo .d{background:#FFF6C9}
+.prima-dopo small{display:block;font:500 9.5px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;text-decoration:none}
+@media(max-width:560px){.prima-dopo{grid-template-columns:1fr}}
+.ruoli{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ruoli span{background:#F2ECDF;border-radius:10px;padding:8px 12px;font-size:14.5px}
