@@ -68,3 +68,18 @@
 @media(max-width:560px){.prima-dopo{grid-template-columns:1fr}}
 .ruoli{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .ruoli span{background:#F2ECDF;border-radius:10px;padding:8px 12px;font-size:14.5px}
+/* mappa del progetto sulle pagine dei gruppi */
+.mappa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.mappa .isola{background:#fff;border-radius:16px;padding:14px;border:2px solid color-mix(in srgb,var(--c) 35%,#fff)}
+.mappa .isola b{display:block;font:400 19px/1.15 Marcellus,serif;margin-bottom:8px}
+.mappa .isola ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.mappa .isola li{background:#FFF6C9;border-radius:6px;padding:5px 8px;font-size:13.5px;line-height:1.3}
+.mappa .isola .verso{display:block;margin-top:8px;font:500 10.5px "DM Mono",monospace;color:var(--c);letter-spacing:.04em}
+.mappa .cuore{grid-column:2;grid-row:2;background:var(--c);color:#fff;border-radius:50%;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;box-shadow:0 0 0 10px color-mix(in srgb,var(--c) 18%,transparent)}
+.mappa .cuore small{font:500 10.5px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-bottom:8px}
+.mappa .cuore p{font:400 19px/1.2 Marcellus,serif;margin:0}
+.mappa-fuori{background:#F2ECDF;border:2px dashed #c9b25a;border-radius:16px;padding:14px;margin-top:4px}
+.mappa-fuori b{font:500 11px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#6E6A62}
+.mappa-fuori ul{margin:8px 0 0 18px}.mappa-fuori li{font-size:15px;margin-bottom:4px}
+@media(max-width:720px){.mappa{grid-template-columns:1fr}.mappa .cuore{grid-column:auto;grid-row:1;aspect-ratio:auto;border-radius:18px}}
+.mappa .isola:last-child{grid-column:1/-1}
