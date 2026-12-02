@@ -1,0 +1,37 @@
+/* figure degli esercizi della lezione 2: pagine dei gruppi e proiettore */
+.fig{background:#fff;border-radius:18px;padding:22px 16px;margin:14px 0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;font-family:"Familjen Grotesk",system-ui,sans-serif;color:#1B1711}
+.fig .op{font:400 34px Marcellus,serif;color:#9a948a}
+.fig .carta{width:128px;min-height:176px;border-radius:12px;padding:14px 10px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.fig .carta small{font:500 9.5px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.fig .carta b{font:400 19px/1.15 Marcellus,serif}
+.fig .chiara{background:#F7F1E4;border:2px solid #d9cdb5;transform:rotate(-4deg)}
+.fig .rossa{background:#C8312F;color:#fff;transform:rotate(3deg)}
+.fig .rossa b{font-size:15px}
+.fig .idea{width:190px;min-height:176px;background:#FFF6C9;border-radius:6px;padding:14px;box-shadow:0 6px 18px rgba(0,0,0,.12);display:flex;flex-direction:column;gap:8px}
+.fig .idea small{font:500 9.5px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#8a6d00}
+.fig .idea p{font-size:14px;line-height:1.35;margin:0}
+.fig .giri{flex-basis:100%;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.fig .giri span{font:500 12px "DM Mono",monospace;background:#F2ECDF;border-radius:99px;padding:6px 12px}
+.fig .foglio{width:min(560px,100%);background:#fff;border:2px solid #e5ddcb;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.08);overflow:hidden}
+.fig .riga{display:grid;grid-template-columns:118px 1fr;border-bottom:1px dashed #d9cdb5}
+.fig .riga small{font:500 10px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:12px 10px;background:#F7F1E4;color:#6E6A62}
+.fig .riga p{font-size:14.5px;line-height:1.35;padding:10px 12px;margin:0;font-family:"Caveat","Familjen Grotesk",cursive}
+.fig .riga.ultima small{background:var(--c,#3F72C4);color:#fff}
+.fig .freccia{flex-basis:100%;text-align:center;font-size:26px;color:#9a948a;line-height:1}
+.fig .dom{width:min(560px,100%);background:var(--c,#3F72C4);color:#fff;border-radius:14px;padding:16px 18px;font:400 20px/1.25 Marcellus,serif}
+.fig .dom small{display:block;font:500 10px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:6px}
+.fig svg{max-width:100%;height:auto}
+.fig .segni{flex-basis:100%;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.fig .segni span{font-size:13.5px;background:#F2ECDF;border-radius:10px;padding:6px 10px}
+/* blocchi degli esercizi nelle pagine dei gruppi */
+.eser{background:#fff;border-radius:20px;padding:22px clamp(16px,4vw,30px);margin:18px 0;border-top:8px solid var(--c)}
+.eser .chi{font:500 11px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.eser h3{font:400 clamp(26px,5vw,34px)/1.1 Marcellus,serif;margin:6px 0 12px}
+.eser h4{font:500 11px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#6E6A62;margin:18px 0 8px}
+.eser p,.eser li{font-size:16px;line-height:1.5}
+.eser ol{padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.eser .fig{background:#F7F1E4}
+.eser .esempio{background:#F7F1E4;border-radius:14px;padding:14px 16px}
+.eser .esempio p+p{margin-top:6px}
+.eser .fine{background:var(--c);color:#fff;border-radius:14px;padding:12px 16px;margin-top:16px;font-weight:500}
+.eser .nota{font-size:14px;color:#6E6A62;margin-top:8px}
