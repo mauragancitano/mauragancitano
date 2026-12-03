@@ -2,25 +2,16 @@
 window.CANALE='ied-design4-l3-016a6fd0e8';
 window.PASSI=[
 {
-"id": "mazzo",
-"ora": "9:00",
-"tit": "Dal sapere al sentire",
-"q": "Un questionario può chiedere che cosa sai, oppure farti sentire qualcosa. Sei modi per passare dal primo al secondo.",
-"tipo": "nessuno",
-"timer": 10,
-"fig": "<div class=\"fig\"><div class=\"m6\"><div><small>1 · risposta breve</small><b>La frase da finire</b><p>«Quando penso alla pillola del giorno dopo, la prima parola che mi viene è…»</p></div><div><small>2 · scelta con immagini</small><b>L'immagine</b><p>«Quale di queste quattro immagini somiglia a come ti sentiresti al banco della farmacia?»</p></div><div><small>3 · scala lineare</small><b>La scala</b><p>Da 1 a 5, da «tranquilla» a «nel panico». Al posto del sì o no.</p></div><div><small>4 · paragrafo</small><b>Lo scenario</b><p>«Un'amica ti scrive alle due di notte: si è rotto il preservativo. Che cosa le rispondi?»</p></div><div><small>5 · scelta multipla</small><b>Vero o falso, e da dove</b><p>«Serve la ricetta. Vero o falso? Da dove l'hai saputo?»</p></div><div><small>6 · paragrafo</small><b>La bacchetta magica</b><p>«Se potessi cambiare una sola cosa di quel momento, che cosa cambieresti?»</p></div></div></div>"
-},
-{
 "id": "modulo",
-"ora": "9:10",
-"tit": "1 · Il questionario: insight, non informazioni",
-"q": "Tutto il gruppo insieme. Sulla vostra pagina: da dove partite e cosa vi suggeriamo. In fondo alla pagina del telefono, toccate il vostro gruppo.",
+"ora": "9:00",
+"tit": "Il questionario: dal sapere al sentire",
+"q": "Cosa fate adesso, tutto il gruppo insieme. Le vostre domande e i suggerimenti sono sulla vostra pagina: in fondo alla pagina del telefono, toccate il vostro gruppo.",
 "tipo": "nessuno",
-"timer": 50,
+"timer": 60,
 "domande": [
-"Leggete ogni domanda ad alta voce.",
-"Ci dà un'informazione o un insight? Segnate I oppure S.",
-"Le I si trasformano o si tolgono. Poi tutto nel modulo Google."
+"Leggete ad alta voce le vostre domande, una alla volta.",
+"Ci dà un'informazione o ci fa sentire qualcosa? Segnate I oppure S.",
+"Le I si trasformano o si tolgono. Poi 8-10 domande nel modulo Google."
 ]
 },
 {
