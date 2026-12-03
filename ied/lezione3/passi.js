@@ -4,8 +4,8 @@ window.PASSI=[
 {
 "id": "mazzo",
 "ora": "9:00",
-"tit": "Il mazzo delle domande",
-"q": "Prima di scrivere: sei modi di fare domande che fanno sentire qualcosa.",
+"tit": "Dal sapere al sentire",
+"q": "Un questionario può chiedere che cosa sai, oppure farti sentire qualcosa. Sei modi per passare dal primo al secondo.",
 "tipo": "nessuno",
 "timer": 10,
 "fig": "<div class=\"fig\"><div class=\"m6\"><div><small>1 · risposta breve</small><b>La frase da finire</b><p>«Quando penso alla pillola del giorno dopo, la prima parola che mi viene è…»</p></div><div><small>2 · scelta con immagini</small><b>L'immagine</b><p>«Quale di queste quattro immagini somiglia a come ti sentiresti al banco della farmacia?»</p></div><div><small>3 · scala lineare</small><b>La scala</b><p>Da 1 a 5, da «tranquilla» a «nel panico». Al posto del sì o no.</p></div><div><small>4 · paragrafo</small><b>Lo scenario</b><p>«Un'amica ti scrive alle due di notte: si è rotto il preservativo. Che cosa le rispondi?»</p></div><div><small>5 · scelta multipla</small><b>Vero o falso, e da dove</b><p>«Serve la ricetta. Vero o falso? Da dove l'hai saputo?»</p></div><div><small>6 · paragrafo</small><b>La bacchetta magica</b><p>«Se potessi cambiare una sola cosa di quel momento, che cosa cambieresti?»</p></div></div></div>"
