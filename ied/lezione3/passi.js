@@ -13,16 +13,14 @@ window.PASSI=[
 {
 "id": "modulo",
 "ora": "9:10",
-"tit": "1 · Il questionario rifatto",
-"q": "Strategici e creativi insieme, direttamente in un modulo Google. Le istruzioni e le vostre domande sono sul telefono: in fondo alla pagina, toccate il vostro gruppo.",
+"tit": "1 · Il questionario: insight, non informazioni",
+"q": "Tutto il gruppo insieme. Sulla vostra pagina: da dove partite e cosa vi suggeriamo. In fondo alla pagina del telefono, toccate il vostro gruppo.",
 "tipo": "nessuno",
 "timer": 50,
 "domande": [
-"2 di profilo: età e città. Mai il nome.",
-"2 di apertura, facili: una frase da finire.",
-"3 emotive: un'immagine, una scala, uno scenario.",
-"2 sulle conoscenze: vero o falso, e da dove l'hai saputo.",
-"1 finale aperta: la bacchetta magica."
+"Leggete ogni domanda ad alta voce.",
+"Ci dà un'informazione o un insight? Segnate I oppure S.",
+"Le I si trasformano o si tolgono. Poi tutto nel modulo Google."
 ]
 },
 {
