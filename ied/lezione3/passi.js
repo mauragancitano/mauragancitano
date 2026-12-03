@@ -2,29 +2,21 @@
 window.CANALE='ied-design4-l3-016a6fd0e8';
 window.PASSI=[
 {
-"id": "carta",
-"ora": "9:00",
-"tit": "La carta d'identità in 30 secondi",
-"q": "Ogni gruppo legge le cinque righe di ieri: per chi, il cuore, l'insight, la domanda, cosa lasciate fuori.",
-"tipo": "nessuno",
-"timer": 15
-},
-{
 "id": "mazzo",
-"ora": "9:15",
+"ora": "9:00",
 "tit": "Il mazzo delle domande",
-"q": "Sei modi di fare domande che fanno sentire qualcosa, invece di chiedere solo cosa si sa.",
+"q": "Prima di scrivere: sei modi di fare domande che fanno sentire qualcosa.",
 "tipo": "nessuno",
-"timer": 15,
+"timer": 10,
 "fig": "<div class=\"fig\"><div class=\"m6\"><div><small>1 · risposta breve</small><b>La frase da finire</b><p>«Quando penso alla pillola del giorno dopo, la prima parola che mi viene è…»</p></div><div><small>2 · scelta con immagini</small><b>L'immagine</b><p>«Quale di queste quattro immagini somiglia a come ti sentiresti al banco della farmacia?»</p></div><div><small>3 · scala lineare</small><b>La scala</b><p>Da 1 a 5, da «tranquilla» a «nel panico». Al posto del sì o no.</p></div><div><small>4 · paragrafo</small><b>Lo scenario</b><p>«Un'amica ti scrive alle due di notte: si è rotto il preservativo. Che cosa le rispondi?»</p></div><div><small>5 · scelta multipla</small><b>Vero o falso, e da dove</b><p>«Serve la ricetta. Vero o falso? Da dove l'hai saputo?»</p></div><div><small>6 · paragrafo</small><b>La bacchetta magica</b><p>«Se potessi cambiare una sola cosa di quel momento, che cosa cambieresti?»</p></div></div></div>"
 },
 {
 "id": "modulo",
-"ora": "9:30",
+"ora": "9:10",
 "tit": "1 · Il questionario rifatto",
 "q": "Strategici e creativi insieme, direttamente in un modulo Google. Le istruzioni e le vostre domande sono sul telefono: in fondo alla pagina, toccate il vostro gruppo.",
 "tipo": "nessuno",
-"timer": 45,
+"timer": 50,
 "domande": [
 "2 di profilo: età e città. Mai il nome.",
 "2 di apertura, facili: una frase da finire.",
@@ -35,7 +27,7 @@ window.PASSI=[
 },
 {
 "id": "pausa",
-"ora": "10:15",
+"ora": "10:00",
 "tit": "Pausa",
 "q": "Dieci minuti.",
 "tipo": "nessuno",
@@ -43,7 +35,7 @@ window.PASSI=[
 },
 {
 "id": "scambio",
-"ora": "10:25",
+"ora": "10:10",
 "tit": "2 · Lo scambio",
 "q": "Ogni gruppo compila dal telefono il modulo di un altro gruppo. Poi scrive tre cose su un foglio e lo consegna.",
 "tipo": "nessuno",
@@ -56,7 +48,7 @@ window.PASSI=[
 },
 {
 "id": "strada",
-"ora": "10:55",
+"ora": "10:40",
 "tit": "3 · Il kit di strada",
 "q": "Le domande per sabato, per i passanti e per i farmacisti. Poi la prova in coppia con il passante difficile.",
 "tipo": "nessuno",
@@ -69,17 +61,25 @@ window.PASSI=[
 },
 {
 "id": "sabato",
-"ora": "11:35",
+"ora": "11:20",
 "tit": "4 · Il piano di sabato",
 "q": "Ogni gruppo scrive il suo piano su un foglio e lo manda qui.",
 "tipo": "frasi",
 "ph": "gruppo: dove, chi chiede, chi scrive, quante persone",
-"timer": 25,
+"timer": 20,
 "domande": [
 "Dove andate: strade, farmacie.",
 "Chi chiede, chi scrive, chi tiene il tempo.",
 "Quante persone: almeno dieci a coppia."
 ]
+},
+{
+"id": "carta",
+"ora": "11:40",
+"tit": "La carta d'identità del progetto",
+"q": "Per chiudere: ogni gruppo legge le cinque righe, per chi, il cuore, l'insight, la domanda, cosa lasciate fuori. Sono cambiate dopo oggi?",
+"tipo": "nessuno",
+"timer": 20
 }
 ];
 window.CHIARE=["Sensitivity","Feeling","Ecstasy","Enchantment","Loosing control","Dream","Freedom","Awkward","Truth","Bodies","Hybridization","Non-human","Cyborg","Transformation","Care","Organisms","Migration","Desire","Joy","Identities","Myths","Celebrations","Foreigner","Rebellion","Play","Multiple temporalities","World building","Imagination","Collective rituals","Collective memories","Reparation","Adaptability","Disruption","Counter-narratives","Agency","Togetherness","Interdependence","Commoning practices","Ethics","Peace","Urban rituals","Activism","Ecosystems"];
