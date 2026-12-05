@@ -32,3 +32,5 @@ textarea{min-height:110px}
 button{width:100%;font:600 20px "Familjen Grotesk",sans-serif;background:var(--c);color:#fff;border:0;border-radius:16px;padding:18px;margin-top:20px;cursor:pointer}
 button:disabled{opacity:.6}#msg{text-align:center;margin-top:10px;color:#C8312F}
 #fatto{text-align:center;padding:60px 10px}#fatto h2{font:400 34px Marcellus,serif;margin-bottom:10px}
+.imgs.intera .op.im img{aspect-ratio:auto;object-fit:contain;max-height:260px;background:#fff}
+.ops .op input[type=checkbox]{width:20px;height:20px}

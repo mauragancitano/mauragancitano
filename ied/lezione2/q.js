@@ -10,15 +10,16 @@ Q.domande.forEach((d,i)=>{
   if(d.tipo==='lunga')html+=`<textarea name="${id}" maxlength="1500"></textarea>`;
   if(d.tipo==='check')html+=`<label class="op"><input type="checkbox" name="${id}" value="sì"> ${d.v}</label>`;
   if(d.tipo==='scelta'||d.tipo==='immagini'){
-    html+=`<div class="${d.tipo==='immagini'?'imgs':'ops'}">`;
+    const tp=d.max?'checkbox':'radio';html+=`<div class="${d.tipo==='immagini'?'imgs':'ops'}${d.intera?' intera':''}"${d.max?` data-max="${d.max}"`:''}>`;
     d.o.forEach((o,k)=>{const t=typeof o==='string'?o:o.t,im=typeof o==='string'?'':o.img;
-      html+=`<label class="op${im?' im':''}"><input type="radio" name="${id}" value="${esc(t)}">${im?`<img src="${im}" alt="${esc(t)}" loading="lazy">`:''}<span>${t}</span></label>`});
-    if(d.altro)html+=`<label class="op"><input type="radio" name="${id}" value="Altro"><span>Altro</span> <input type="text" class="alt" name="${id}_altro" maxlength="200" placeholder="scrivi qui"></label>`;
+      html+=`<label class="op${im?' im':''}"><input type="${tp}" name="${id}" value="${esc(t)}">${im?`<img src="${im}" alt="${esc(t)}" loading="lazy">`:''}<span>${t}</span></label>`});
+    if(d.altro)html+=`<label class="op"><input type="${tp}" name="${id}" value="Altro"><span>Altro</span> <input type="text" class="alt" name="${id}_altro" maxlength="200" placeholder="scrivi qui"></label>`;
     html+='</div>'}
   if(d.tipo==='scala'){html+=`<div class="scala">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="${id}" value="${n}"><span>${n}</span></label>`).join('')}</div><div class="estremi"><span>${d.da||''}</span><span>${d.a||''}</span></div>`}
   if(d.tipo==='griglia'){html+=`<div class="gr"><table><tr><th></th>${d.col.map(c=>`<th>${c}</th>`).join('')}</tr>${d.righe.map((r,k)=>`<tr><td>${r}</td>${d.col.map(c=>`<td><input type="radio" name="${id}_${k}" value="${esc(c)}" aria-label="${esc(r)}: ${esc(c)}"></td>`).join('')}</tr>`).join('')}</table></div>`}
   html+='</fieldset>'});
 box.innerHTML=html;
+box.querySelectorAll('[data-max]').forEach(g=>g.addEventListener('change',e=>{const m=+g.dataset.max,c=g.querySelectorAll('input:checked');if(c.length>m)e.target.checked=false}));
 const f=document.getElementById('f'),msg=document.getElementById('msg');
 f.addEventListener('submit',async e=>{e.preventDefault();
   const r={};let manca=null;
@@ -27,6 +28,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();
     if(d.tipo==='griglia'){v={};d.righe.forEach((rr,k)=>{const x=f.querySelector(`input[name="${id}_${k}"]:checked`);if(x)v[rr]=x.value})}
     else if(d.tipo==='check'){v=f.querySelector(`input[name="${id}"]`).checked?'sì':''}
     else if(d.tipo==='breve'||d.tipo==='lunga'){v=(el[id].value||'').trim()}
+    else if(d.max){v=[...f.querySelectorAll(`input[name="${id}"]:checked`)].map(x=>x.value==='Altro'?'Altro: '+((f.querySelector(`input[name="${id}_altro"]`)||{}).value||'').trim():x.value).join(', ')}
     else{const x=f.querySelector(`input[name="${id}"]:checked`);v=x?x.value:'';if(v==='Altro'){const a=f.querySelector(`input[name="${id}_altro"]`);v='Altro: '+(a?a.value.trim():'')}}
     if(d.obbl&&!v&&!manca)manca=id;
     r[(d.k||id)]=v});
