@@ -2,7 +2,7 @@
 (function(){
 const Q=window.Q,out=document.getElementById('out'),num=document.getElementById('num'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const R=new Map();let soloVere=true;const tg=document.getElementById('prove');
-const cut=new Date();cut.setHours(11,0,0,0);
+const cut=new Date(1796464800000);
 tg.addEventListener('change',()=>{soloVere=tg.checked;draw()});
 const P={};function add(m){try{let o=JSON.parse(m.message);if(o.k==='parte'){(P[o.id]=P[o.id]||[])[o.n]=o.s;const g=P[o.id];if(g.filter(x=>x!==undefined).length<o.tot)return;o=JSON.parse(g.join(''));m={id:'p-'+o.ts,time:m.time}}if(o.test||!o.r)return;if([...R.values()].some(y=>y.ts&&y.ts===o.ts))return;R.set(m.id,{t:m.time*1000,r:o.r,ts:o.ts})}catch(e){}}
 function draw(){
