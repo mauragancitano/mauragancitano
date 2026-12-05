@@ -1,0 +1,21 @@
+name: ied-raccolta
+# Ogni 30 minuti salva nel sito le risposte anonime ai questionari IED (ied/risposte/).
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: ied-raccolta
+jobs:
+  raccogli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 ied-raccolta/raccogli.py
+      - run: |
+          git config user.name "raccolta"
+          git config user.email "raccolta@users.noreply.github.com"
+          git add ied/risposte
+          git diff --cached --quiet || (git commit -qm "risposte $(date -u +%Y%m%d-%H%M)" && git pull -q --rebase && git push -q)
