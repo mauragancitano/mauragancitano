@@ -27,7 +27,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();
     let v='';
     if(d.tipo==='griglia'){v={};d.righe.forEach((rr,k)=>{const x=f.querySelector(`input[name="${id}_${k}"]:checked`);if(x)v[rr]=x.value})}
     else if(d.tipo==='check'){v=f.querySelector(`input[name="${id}"]`).checked?'sì':''}
-    else if(d.tipo==='breve'||d.tipo==='lunga'){v=(el[id].value||'').trim()}
+    else if(d.tipo==='breve'||d.tipo==='lunga'){const x=f.querySelector(`[name="${id}"]`);v=x?(x.value||'').trim():''}
     else if(d.max){v=[...f.querySelectorAll(`input[name="${id}"]:checked`)].map(x=>x.value==='Altro'?'Altro: '+((f.querySelector(`input[name="${id}_altro"]`)||{}).value||'').trim():x.value).join(', ')}
     else{const x=f.querySelector(`input[name="${id}"]:checked`);v=x?x.value:'';if(v==='Altro'){const a=f.querySelector(`input[name="${id}_altro"]`);v='Altro: '+(a?a.value.trim():'')}}
     if(d.obbl&&!v&&!manca)manca=id;
