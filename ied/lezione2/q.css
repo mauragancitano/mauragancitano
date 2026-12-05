@@ -1,0 +1,34 @@
+:root{--carta:#F7F1E4;--ink:#1B1711;color-scheme:light}*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--carta);color:var(--ink);font-family:"Familjen Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.45}
+.bar{height:8px;background:var(--c)}main{max-width:620px;margin:0 auto;padding:26px 16px 60px}
+.mono{font:500 11px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#6E6A62}
+h1{font:400 clamp(30px,7vw,40px)/1.1 Marcellus,serif;margin:10px 0 12px}
+.priv{font-size:14.5px;color:#4a463f;background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:18px}
+.sez{margin:30px 0 10px}.sez h2{font:400 26px/1.15 Marcellus,serif;color:var(--c)}.sez p{color:#4a463f}
+fieldset.d{border:0;background:#fff;border-radius:16px;padding:16px;margin:12px 0}
+fieldset.d.manca{outline:3px solid #C8312F}
+legend{float:left;width:100%;font-weight:600;font-size:17.5px;margin-bottom:10px}.ob{color:#C8312F}
+.sub{clear:both;color:#6E6A62;font-size:14.5px;margin-bottom:8px}
+.fig{clear:both;width:100%;border-radius:12px;margin:4px 0 10px}
+input[type=text],textarea{clear:both;width:100%;font:inherit;padding:12px;border:1.5px solid #d9cdb5;border-radius:10px;background:#fdfbf6}
+textarea{min-height:110px}
+.ops{clear:both;display:flex;flex-direction:column;gap:6px}
+.op{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:#F7F1E4;cursor:pointer;flex-wrap:wrap}
+.op input[type=radio],.op input[type=checkbox]{width:20px;height:20px;accent-color:var(--c);flex:none}
+.op .alt{flex:1;min-width:140px;padding:8px}
+.imgs{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.op.im{flex-direction:column;align-items:stretch;padding:8px;gap:6px;position:relative}
+.op.im img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.op.im input{position:absolute;top:14px;left:14px}
+.op.im:has(input:checked){outline:3px solid var(--c)}
+.op.im span{font-size:14.5px;text-align:center}
+.scala{clear:both;display:flex;gap:8px}.scala label{flex:1}.scala input{display:none}
+.scala span{display:block;text-align:center;padding:12px 0;border-radius:10px;background:#F7F1E4;font-weight:600;cursor:pointer}
+.scala input:checked+span{background:var(--c);color:#fff}
+.estremi{display:flex;justify-content:space-between;font-size:13px;color:#6E6A62;margin-top:6px}
+.gr{clear:both;overflow-x:auto}.gr table{border-collapse:collapse;width:100%;font-size:14.5px}
+.gr th{font:500 11px "DM Mono",monospace;padding:6px 4px;color:#6E6A62}.gr td{padding:8px 4px;border-top:1px solid #eee5d3;text-align:center}
+.gr td:first-child{text-align:left}.gr input{width:20px;height:20px;accent-color:var(--c)}
+button{width:100%;font:600 20px "Familjen Grotesk",sans-serif;background:var(--c);color:#fff;border:0;border-radius:16px;padding:18px;margin-top:20px;cursor:pointer}
+button:disabled{opacity:.6}#msg{text-align:center;margin-top:10px;color:#C8312F}
+#fatto{text-align:center;padding:60px 10px}#fatto h2{font:400 34px Marcellus,serif;margin-bottom:10px}
