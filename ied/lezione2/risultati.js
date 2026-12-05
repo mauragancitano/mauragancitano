@@ -4,7 +4,7 @@ const Q=window.Q,out=document.getElementById('out'),num=document.getElementById(
 const R=new Map();let soloVere=true;const tg=document.getElementById('prove');
 const cut=new Date();cut.setHours(11,0,0,0);
 tg.addEventListener('change',()=>{soloVere=tg.checked;draw()});
-const P={};function add(m){try{let o=JSON.parse(m.message);if(o.k==='parte'){(P[o.id]=P[o.id]||[])[o.n]=o.s;const g=P[o.id];if(g.filter(x=>x!==undefined).length<o.tot)return;o=JSON.parse(g.join(''));m={id:'p'+o.ts,time:m.time}}if(o.test||!o.r)return;R.set(m.id,{t:m.time*1000,r:o.r})}catch(e){}}
+const P={};function add(m){try{let o=JSON.parse(m.message);if(o.k==='parte'){(P[o.id]=P[o.id]||[])[o.n]=o.s;const g=P[o.id];if(g.filter(x=>x!==undefined).length<o.tot)return;o=JSON.parse(g.join(''));m={id:'p-'+o.ts,time:m.time}}if(o.test||!o.r)return;if([...R.values()].some(y=>y.ts&&y.ts===o.ts))return;R.set(m.id,{t:m.time*1000,r:o.r,ts:o.ts})}catch(e){}}
 function draw(){
   const rs=[...R.values()].filter(x=>!soloVere||x.t>=cut.getTime());
   num.textContent=rs.length;let h='';
@@ -24,7 +24,11 @@ function draw(){
     h+='</section>'});
   out.innerHTML=h}
 function bar(l,n,tot){const p=tot?Math.round(n*100/tot):0;return `<div class="b"><span class="l">${esc(l)}</span><span class="t"><i style="width:${p}%"></i></span><span class="v">${n}</span></div>`}
-fetch('https://ntfy.sh/'+Q.canale+'/json?poll=1&since=12h').then(r=>r.text()).then(t=>{t.split('\n').forEach(l=>{try{const m=JSON.parse(l);if(m.event==='message')add(m)}catch(e){}});draw()}).finally(()=>{
-  let es;(function apri(){es=new EventSource('https://ntfy.sh/'+Q.canale+'/sse');es.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.event==='message'){add(m);draw()}}catch(x){}};es.onerror=()=>{es.close();setTimeout(apri,3000)}})()});
+(async()=>{
+  try{const rows=await (await fetch('../risposte/'+Q.canale+'.json?v='+Date.now())).json();rows.forEach(x=>R.set(x._id,{t:x.t*1000,r:x.r,ts:x.ts}))}catch(e){}
+  try{const t=await (await fetch('https://ntfy.sh/'+Q.canale+'/json?poll=1&since=12h')).text();t.split('\n').forEach(l=>{try{const m=JSON.parse(l);if(m.event==='message')add(m)}catch(e){}})}catch(e){}
+  draw();
+  let es;(function apri(){es=new EventSource('https://ntfy.sh/'+Q.canale+'/sse');es.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.event==='message'){add(m);draw()}}catch(x){}};es.onerror=()=>{es.close();setTimeout(apri,3000)}})();
+})();
 draw();
 })();
