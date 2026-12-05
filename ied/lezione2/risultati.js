@@ -4,7 +4,7 @@ const Q=window.Q,out=document.getElementById('out'),num=document.getElementById(
 const R=new Map();let soloVere=true;const tg=document.getElementById('prove');
 const cut=new Date();cut.setHours(11,0,0,0);
 tg.addEventListener('change',()=>{soloVere=tg.checked;draw()});
-function add(m){try{const o=JSON.parse(m.message);if(o.test||!o.r)return;R.set(m.id,{t:m.time*1000,r:o.r})}catch(e){}}
+const P={};function add(m){try{let o=JSON.parse(m.message);if(o.k==='parte'){(P[o.id]=P[o.id]||[])[o.n]=o.s;const g=P[o.id];if(g.filter(x=>x!==undefined).length<o.tot)return;o=JSON.parse(g.join(''));m={id:'p'+o.ts,time:m.time}}if(o.test||!o.r)return;R.set(m.id,{t:m.time*1000,r:o.r})}catch(e){}}
 function draw(){
   const rs=[...R.values()].filter(x=>!soloVere||x.t>=cut.getTime());
   num.textContent=rs.length;let h='';

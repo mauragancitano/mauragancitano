@@ -34,8 +34,9 @@ f.addEventListener('submit',async e=>{e.preventDefault();
     r[(d.k||id)]=v});
   if(manca){const m=document.getElementById(manca);m.classList.add('manca');m.scrollIntoView({behavior:'smooth',block:'center'});msg.textContent='Manca una risposta obbligatoria.';return}
   const b=f.querySelector('button');b.disabled=true;msg.textContent='Invio…';
-  try{const res=await fetch('https://ntfy.sh/'+Q.canale,{method:'POST',body:JSON.stringify({g:Q.gruppo,ts:new Date().toISOString(),r})});
-    if(!res.ok)throw 0;document.getElementById('fatto').hidden=false;f.hidden=true;window.scrollTo(0,0)}
+  try{const s=JSON.stringify({g:Q.gruppo,ts:new Date().toISOString(),r});
+    const parti=[];if(new Blob([s]).size<=3500)parti.push(s);else{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);const N=900;const tot=Math.ceil(s.length/N);for(let i=0;i<tot;i++)parti.push(JSON.stringify({k:'parte',id,n:i,tot,s:s.slice(i*N,(i+1)*N)}))}
+    for(const p of parti){let ok=false;for(let tent=0;tent<3&&!ok;tent++){const res=await fetch('https://ntfy.sh/'+Q.canale,{method:'POST',body:p});ok=res.ok;if(!ok)await new Promise(z=>setTimeout(z,1500))}if(!ok)throw 0}document.getElementById('fatto').hidden=false;f.hidden=true;window.scrollTo(0,0)}
   catch(x){b.disabled=false;msg.textContent='Non sono riuscita a inviare: controlla la connessione e riprova.'}
 });
 })();
