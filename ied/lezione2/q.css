@@ -34,3 +34,9 @@ button:disabled{opacity:.6}#msg{text-align:center;margin-top:10px;color:#C8312F}
 #fatto{text-align:center;padding:60px 10px}#fatto h2{font:400 34px Marcellus,serif;margin-bottom:10px}
 .imgs.intera .op.im img{aspect-ratio:auto;object-fit:contain;max-height:260px;background:#fff}
 .ops .op input[type=checkbox]{width:20px;height:20px}
+.ris h2{font:400 26px Marcellus,serif;margin:10px 0}.ris .big{font:400 64px/1 Marcellus,serif;color:var(--c)}
+.ris .tog{display:flex;gap:8px;align-items:center;font-size:15px;margin:10px 0 4px}
+.ris section.d{background:#fff;border-radius:16px;padding:16px;margin:12px 0}.ris h3{font-size:17px;margin-bottom:4px}.ris .n{font-size:13px;color:#6E6A62;margin-bottom:8px}
+.ris .b{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 28px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.ris .t{background:#F2ECDF;border-radius:6px;height:14px;overflow:hidden}.ris .t i{display:block;height:100%;background:var(--c)}.ris .v{text-align:right;font-weight:600}
+.ris .riga{font-size:14px;font-weight:600;margin:10px 0 2px}.ris .ap{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:6px}.ris .ap li{background:#F7F1E4;border-radius:10px;padding:8px 10px;font-size:14.5px}
