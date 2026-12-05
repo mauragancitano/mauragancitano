@@ -3,7 +3,7 @@
 const Q=window.Q,box=document.getElementById('domande'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let html='';
 Q.domande.forEach((d,i)=>{
-  if(d.tipo==='titolo'){html+=`<div class="sez"><h2>${d.t}</h2>${d.s?`<p>${d.s}</p>`:''}</div>`;return}
+  if(d.tipo==='titolo'){html+=`<div class="sez"><h2>${d.t}</h2>${d.s?`<p>${d.s}</p>`:''}${d.imgs?`<div class="coppia${d.larghe?' larghe':''}">${d.imgs.map(x=>`<figure><img src="${x.img}" alt="${esc(x.t||'')}">${x.t?`<figcaption>${x.t}</figcaption>`:''}</figure>`).join('')}</div>`:''}</div>`;return}
   const id='q'+i,req=d.obbl?' data-obbl="1"':'';
   html+=`<fieldset class="d" id="${id}"${req}><legend>${d.t}${d.obbl?' <span class="ob">*</span>':''}</legend>${d.s?`<p class="sub">${d.s}</p>`:''}${d.img?`<img class="fig" src="${d.img}" alt="">`:''}`;
   if(d.tipo==='breve')html+=`<input type="text" name="${id}" maxlength="300" autocomplete="off">`;
