@@ -2,73 +2,70 @@
 window.CANALE='ied-design4-l5-dfcfe6a98c';
 window.PASSI=[
 {
-"id": "sabato",
+"id": "output",
 "ora": "12:00",
-"tit": "Com'è andata sabato?",
-"q": "A voce, gruppo per gruppo: la farmacia, le messe in scena, la scuola. Che cosa vi ha sorpreso?",
+"tit": "Dove stiamo andando",
+"q": "La sezione «La ricerca» del vostro book: poco testo, molte immagini, molte idee.",
 "tipo": "nessuno",
 "timer": 15
 },
 {
-"id": "indovina",
+"id": "risultati",
 "ora": "12:15",
-"tit": "1 · Indovina il dato",
-"q": "Sulla vostra pagina ci sono quattro domande del vostro questionario. Prima scommettete, tutti insieme, poi aprite la risposta. Segnate quante ne avete indovinate.",
-"tipo": "frasi",
-"ph": "gruppo: il dato che non avevamo previsto",
-"timer": 30,
-"domande": [
-"Scommettete prima di aprire.",
-"Dove avete sbagliato, chiedetevi perché.",
-"Mandate qui il dato che non avevate previsto."
-]
-},
-{
-"id": "pagine",
-"ora": "12:45",
-"tit": "2 · Le pagine dei dati",
-"q": "Dalla sezione «I vostri risultati» della vostra pagina: le pagine del book sui dati.",
+"tit": "I vostri risultati",
+"q": "Ogni gruppo sulla propria pagina, alla sezione «I vostri risultati».",
 "tipo": "nessuno",
-"timer": 60,
+"timer": 50,
 "domande": [
-"Tre numeri che contano, con una frase che dice cosa significano.",
-"Tre frasi esatte delle persone, copiate come le hanno scritte.",
-"Una sorpresa: il dato che smentisce quello che pensavate."
+"Che cosa vi aspettavate?",
+"Che cosa ci dice sulle persone?",
+"Quale frase vi colpisce?"
 ]
 },
 {
 "id": "pausa",
-"ora": "13:45",
+"ora": "13:05",
 "tit": "Pausa",
 "q": "Quindici minuti.",
 "tipo": "nessuno",
 "timer": 15
 },
 {
-"id": "insight",
-"ora": "14:00",
-"tit": "3 · L'insight definitivo",
-"q": "Riscrivete l'insight con i dati: quando… vorrei… ma… Accanto, la versione di prima. Mandate qui quella nuova.",
-"tipo": "frasi",
-"ph": "gruppo: Quando… vorrei… ma…",
-"timer": 40
+"id": "momento",
+"ora": "13:20",
+"tit": "Ogni dato è un momento",
+"q": "I vostri tre dati sulla linea del tempo. Per ognuno, tre idee schizzate a mano.",
+"tipo": "nessuno",
+"timer": 60,
+"domande": [
+"Chi è la persona, in quel momento?",
+"Dove si trova, che cosa sta facendo?",
+"Che cosa le servirebbe, lì?"
+]
 },
 {
-"id": "capitolo",
-"ora": "14:40",
-"tit": "4 · Il capitolo del processo",
-"q": "Che cosa avete già, dalla prima lezione a oggi, e che cosa manca. L'elenco è sulla vostra pagina.",
+"id": "idee",
+"ora": "14:20",
+"tit": "Le idee sul tavolo",
+"q": "Ogni gruppo racconta le due idee più vive.",
 "tipo": "nessuno",
-"timer": 40
+"timer": 30
+},
+{
+"id": "insight",
+"ora": "14:50",
+"tit": "L’insight definitivo",
+"q": "Quando… vorrei… ma… Ad alta voce.",
+"tipo": "nessuno",
+"timer": 30
 },
 {
 "id": "fine",
 "ora": "15:20",
-"tit": "Restituzione e 17 dicembre",
-"q": "Cinque minuti a gruppo: la sorpresa nei dati e l'insight definitivo. Poi: chi invitate al focus group del 17?",
-"tipo": "frasi",
-"ph": "gruppo: chi invitiamo il 17",
-"timer": 40
+"tit": "Il 17 dicembre",
+"q": "Il focus group: chi invitate, come lo contattate.",
+"tipo": "nessuno",
+"timer": 25
 }
 ];
 window.CHIARE=["Sensitivity","Feeling","Ecstasy","Enchantment","Loosing control","Dream","Freedom","Awkward","Truth","Bodies","Hybridization","Non-human","Cyborg","Transformation","Care","Organisms","Migration","Desire","Joy","Identities","Myths","Celebrations","Foreigner","Rebellion","Play","Multiple temporalities","World building","Imagination","Collective rituals","Collective memories","Reparation","Adaptability","Disruption","Counter-narratives","Agency","Togetherness","Interdependence","Commoning practices","Ethics","Peace","Urban rituals","Activism","Ecosystems"];
