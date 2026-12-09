@@ -26,12 +26,54 @@ textarea{width:100%;min-height:120px;font:400 24px/1.3 Marcellus,serif;padding:1
 .btn{font:600 18px "Familjen Grotesk";background:var(--c);color:#fff;border:0;border-radius:14px;padding:14px 20px;cursor:pointer;margin-top:10px}
 #ok{margin-top:10px;font-weight:600;color:var(--c)}
 @media(max-width:760px){.ins{grid-template-columns:1fr}}
+.passo{background:#fff;border-radius:22px;padding:22px;margin:16px 0;border-left:10px solid var(--c)}
+.passo .nn{font:400 44px/1 Marcellus,serif;color:var(--c)}.passo h2{font:400 28px/1.1 Marcellus,serif;margin:4px 0 6px}.passo p.s{color:#4a463f;margin-bottom:12px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.chip{border:2px solid #e5ddcb;background:#fdfbf6;border-radius:16px;padding:14px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.chip b{display:block;font:400 26px/1 Marcellus,serif;color:var(--c);margin-bottom:4px}.chip.on{border-color:var(--c);background:#e7f5ee}
+.coppia{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-top:14px}.coppia div{background:var(--ink);color:var(--carta);border-radius:16px;padding:16px;min-height:90px;font:400 20px/1.25 Marcellus,serif}.coppia span{font:400 34px Marcellus,serif;color:#9a948a}
+.aiuto{background:#F2ECDF;border-radius:14px;padding:12px 14px;margin-top:10px;font-size:15px}
+.modelli li{margin:6px 0 0 22px;font:400 20px/1.3 Marcellus,serif}
+details.es{background:#fff;border-radius:22px;padding:18px 22px;margin:16px 0}details.es summary{cursor:pointer;font:400 24px Marcellus,serif}
+@media(max-width:760px){.coppia{grid-template-columns:1fr}}
 </style></head><body><div class="bar"></div><main>
 <div class="k">Gruppo 4 · Save the Children · 9 dicembre</div>
 <h1>L’insight</h1>
-<p class="lead">Un insight è una verità sulle persone che non si vede subito. Quando la senti dici «è vero», e prima non ci avevi pensato. Di solito sta in una contraddizione: due cose vere che sembrano non stare insieme.</p>
+<p class="lead" style="margin-bottom:6px">Un insight è una verità sulle persone che non si vede subito. Quando la senti dici «è vero», e prima non ci avevi pensato. Di solito sta in una contraddizione: due cose vere che sembrano non stare insieme.</p>
 
-<div class="ins">
+
+<div class="passo"><div class="nn">1</div><h2>Due cose vere che non stanno insieme</h2>
+<p class="s">Qui sotto ci sono sei cose che avete scoperto voi. Toccatene due che, messe vicine, vi sembrano strane: tutte e due vere, eppure in contrasto.</p>
+<div class="chips" id="chips">
+<button class="chip" data-v="53 su 63: mi incuriosisce vedere come cambia un luogo che conosco"><b>53 su 63</b>mi incuriosisce vedere come cambia un luogo che conosco dopo un temporale</button>
+<button class="chip" data-v="30 su 62: i video con esperti sul clima mi annoiano"><b>30 su 62</b>i video con esperti che parlano di clima mi annoiano</button>
+<button class="chip" data-v="«Le prove di evacuazione le prendiamo sul ridere»"><b>«</b>Le prove di evacuazione le prendiamo sul ridere</button>
+<button class="chip" data-v="«Se succede qualcosa io muoio 100% perché sono il chiudi fila»"><b>«</b>Se succede qualcosa io muoio 100% perché sono il chiudi fila</button>
+<button class="chip" data-v="«Fare qualcosa per l’ambiente è da bambini»"><b>«</b>Fare qualcosa per l’ambiente è da bambini</button>
+<button class="chip" data-v="«Esporsi è figo, ma solo online»"><b>«</b>Esporsi è figo, ma solo online</button>
+</div>
+<div class="coppia"><div id="a">tocca una carta</div><span>×</span><div id="b">tocca un’altra carta</div></div></div>
+
+<div class="passo"><div class="nn">2</div><h2>Perché sono vere tutte e due?</h2>
+<p class="s">Leggete ad alta voce queste spiegazioni. Sceglietene una, quella che vi sembra più vera per i ragazzi che avete ascoltato. Potete correggerla dopo.</p>
+<div class="chips" id="sp">
+<button class="chip" data-f="Il clima mi interessa quando lo vedo succedere nella mia strada. Quando qualcuno me lo spiega, mi annoia."><b>👀</b>Da vicino è reale e lo vedo io. Spiegato da un adulto diventa una lezione.</button>
+<button class="chip" data-f="Rido della prova di evacuazione perché prenderla sul serio, davanti agli altri, vorrebbe dire ammettere che ho paura."><b>😅</b>Ridere protegge: prenderla sul serio vorrebbe dire ammettere che si ha paura.</button>
+<button class="chip" data-f="Ci tengo all’ambiente, ma lo faccio vedere solo online, dove nessuno mi guarda in faccia."><b>📱</b>Davanti agli altri ci si vergogna. Online nessuno ti guarda in faccia.</button>
+<button class="chip" data-f="So che sono io quello che resta indietro, e proprio per questo ci scherzo sopra."><b>🚪</b>Si scherza su quello che fa più paura: essere l’ultimo, il chiudi fila.</button>
+<button class="chip" data-f="Mi sembra da bambini occuparmi del clima a scuola, ma mi incuriosisce quando cambia il posto dove vivo."><b>🏠</b>A scuola è un compito. Nel quartiere è la mia vita.</button>
+</div>
+<div class="aiuto">Nessuna vi convince? Scrivete la vostra spiegazione al passo 3.</div></div>
+
+<div class="passo"><div class="nn">3</div><h2>La frase, come la direbbe Anna</h2>
+<p class="s">Qui compare la frase della spiegazione che avete scelto. Cambiatela con parole vostre: deve sembrare detta da un ragazzo o una ragazza, non da un professore.</p>
+<textarea id="fin" placeholder="Scegliete una spiegazione al passo 2, oppure scrivete qui la vostra frase"></textarea></div>
+
+<div class="passo"><div class="nn">4</div><h2>La prova dell’«è vero»</h2>
+<p class="s">Leggete la frase a un altro gruppo. Se dicono «è vero, non ci avevo pensato», è un insight. Se dicono «sì, lo sapevamo», tornate al passo 1 e provate un’altra coppia.</p></div>
+<div class="step"><h2>5 · Mandatela</h2><p>Quando ha passato la prova dell’«è vero».</p>
+<button class="btn" id="manda">Manda l’insight alla prof</button><p id="ok"></p></div>
+<details class="es"><summary>Bloccati? Due esempi dai vostri dati</summary><div style="margin-top:12px"><div class="ins">
 <div class="card"><div class="top"><div class="k">Insight 1 · la curiosità e la noia</div><p>«Il clima mi interessa quando lo vedo succedere nella mia strada. Quando qualcuno me lo spiega, mi annoia.»</p></div>
 <div class="vs"><div><b>53 su 63</b>mi incuriosisce vedere come cambia un luogo che conosco a causa di un agente atmosferico</div><span>×</span><div><b>30 su 62</b>i video con esperti che parlano di clima mi annoiano</div></div>
 <p class="poi">Porta a idee che partono dal quartiere, da quello che si vede con i propri occhi.</p></div>
@@ -40,15 +82,7 @@ textarea{width:100%;min-height:120px;font:400 24px/1.3 Marcellus,serif;padding:1
 <p class="poi">Va dritto al cuore della vostra mappa: dal sapere al saper agire, senza sembrare bambini.</p></div>
 </div>
 
-<div class="prova"><h2>La prova dell’«è vero»</h2><ol>
-<li>Sceglietene una, oppure tenetele tutte e due.</li>
-<li>Riscrivetela con parole vostre: una frase sola, in prima persona.</li>
-<li>Leggetela a un altro gruppo. Se dicono «è vero, non ci avevo pensato», è un insight. Se dicono «sì, lo sapevamo», è ancora una descrizione: cercate un’altra contraddizione nei vostri dati.</li></ol></div>
-
-<div class="step"><h2>La vostra frase</h2>
-<textarea id="fin" placeholder="Il vostro insight, con parole vostre"></textarea>
-<button class="btn" id="manda">Manda l’insight alla prof</button><p id="ok"></p></div>
-</main>
-<script>
+</div></details></main>
+<script>let sel=[];document.getElementById("sp").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;document.querySelectorAll("#sp .chip").forEach(x=>x.classList.toggle("on",x===c));document.getElementById("fin").value=c.dataset.f;document.getElementById("fin").scrollIntoView({behavior:"smooth",block:"center"})});document.getElementById("chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;if(c.classList.contains("on")){c.classList.remove("on");sel=sel.filter(x=>x!==c)}else{sel.push(c);c.classList.add("on");if(sel.length>2){sel[0].classList.remove("on");sel.shift()}}document.getElementById("a").textContent=sel[0]?sel[0].dataset.v:"tocca una carta";document.getElementById("b").textContent=sel[1]?sel[1].dataset.v:"tocca un’altra carta"});
 document.getElementById('manda').onclick=async()=>{const t=document.getElementById('fin').value.trim();if(!t)return;try{await fetch('https://ntfy.sh/ied-design4-l5-dfcfe6a98c',{method:'POST',body:JSON.stringify({k:'r',s:'insight',t,g:'gruppo 4'})});document.getElementById('ok').textContent='Mandato. Ora ditelo ad alta voce.'}catch(x){document.getElementById('ok').textContent='Non è partito: riprovate.'}};
 </script></body></html>
