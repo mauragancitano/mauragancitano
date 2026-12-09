@@ -74,9 +74,10 @@ window.PASSI=[
 "timer": 25,
 "domande": [
 "L’insight, in una frase.",
-"Il concept che ne nasce.",
-"I dati che li sostengono: tre numeri e una frase vera di una persona.",
-"Le immagini della vostra ricerca visiva, per costruire i territori di concept."
+"I dati che lo sostengono: tre numeri e una frase vera di una persona.",
+"Il concept che ne nasce, in due righe.",
+"Un’immagine che lo fa vedere: dalla vostra ricerca visiva, disegnata, oppure generata.",
+"Che cosa non sapete ancora."
 ]
 }
 ];
