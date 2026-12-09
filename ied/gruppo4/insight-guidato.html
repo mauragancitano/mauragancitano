@@ -1,70 +1,54 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>L’insight, passo per passo · Gruppo 4</title><meta name="robots" content="noindex">
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>L’insight · Gruppo 4</title><meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Familjen+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@500&display=swap">
 <style>
 :root{--c:#3EA377;--ink:#1B1711;--carta:#F7F1E4;color-scheme:light}*{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--carta);color:var(--ink);font-family:"Familjen Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.45}
 .bar{height:8px;background:var(--c)}main{max-width:980px;margin:0 auto;padding:28px 16px 80px}
 .k{font:500 11px "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#6E6A62}
-h1{font:400 clamp(32px,5vw,52px)/1.05 Marcellus,serif;margin:8px 0 6px}
-.frase{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--carta);border-radius:0 0 22px 22px;padding:22px 24px;margin:18px -16px 26px;font:400 clamp(22px,3.4vw,38px)/1.2 Marcellus,serif;box-shadow:0 10px 30px rgba(0,0,0,.15)}
-.frase .v{color:#9a948a}.frase b{font-weight:400;color:#7fd3ad;border-bottom:2px solid #7fd3ad}
-.step{background:#fff;border-radius:22px;padding:22px;margin:16px 0;border-left:10px solid var(--c)}
-.step .n{font:400 44px/1 Marcellus,serif;color:var(--c)}.step h2{font:400 28px/1.1 Marcellus,serif;margin:4px 0 4px}.step p.s{color:#6E6A62;margin-bottom:14px}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-.opt{border:2px solid #e5ddcb;background:#fdfbf6;border-radius:16px;padding:14px;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:8px}
-.opt:hover{border-color:var(--c)}.opt.on{border-color:var(--c);background:#e7f5ee}
-.opt .t{font:400 20px/1.2 Marcellus,serif}.opt .src{font:500 11px "DM Mono",monospace;letter-spacing:.04em;color:#2e7d57}
-.ic{font-size:34px;line-height:1}
-.own{margin-top:12px;display:flex;gap:8px;align-items:center}.own input{flex:1;font:inherit;padding:12px;border:2px solid #e5ddcb;border-radius:12px}
-textarea{width:100%;min-height:120px;font:400 24px/1.3 Marcellus,serif;padding:14px;border:2px solid #e5ddcb;border-radius:14px}
+h1{font:400 clamp(32px,5vw,52px)/1.05 Marcellus,serif;margin:8px 0 10px}
+.lead{font:400 clamp(20px,2.6vw,28px)/1.3 Marcellus,serif;max-width:40ch}
+.ins{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0}
+.card{background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.card .top{background:var(--ink);color:var(--carta);padding:24px}
+.card .top .k{color:#7fd3ad}
+.card .top p{font:400 clamp(22px,2.8vw,30px)/1.22 Marcellus,serif;margin-top:10px}
+.card .vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:18px 20px}
+.card .vs div{background:#F2ECDF;border-radius:14px;padding:12px;font-size:15px;line-height:1.35}
+.card .vs b{display:block;font:400 30px/1 Marcellus,serif;color:var(--c);margin-bottom:4px}
+.card .vs span{font:400 30px Marcellus,serif;color:#9a948a}
+.card .poi{padding:0 20px 20px;font-size:15px;color:#4a463f}
+.prova{background:var(--c);color:#fff;border-radius:22px;padding:24px;margin:10px 0 26px}
+.prova h2{font:400 28px Marcellus,serif;margin-bottom:8px}.prova ol{margin-left:22px}.prova li{margin:6px 0}
+.step{background:#fff;border-radius:22px;padding:22px}
+.step h2{font:400 28px Marcellus,serif;margin-bottom:6px}
+textarea{width:100%;min-height:120px;font:400 24px/1.3 Marcellus,serif;padding:14px;border:2px solid #e5ddcb;border-radius:14px;margin-top:10px}
 .btn{font:600 18px "Familjen Grotesk";background:var(--c);color:#fff;border:0;border-radius:14px;padding:14px 20px;cursor:pointer;margin-top:10px}
-.check li{margin:6px 0 0 22px}#ok{margin-top:10px;font-weight:600;color:var(--c)}
+#ok{margin-top:10px;font-weight:600;color:var(--c)}
+@media(max-width:760px){.ins{grid-template-columns:1fr}}
 </style></head><body><div class="bar"></div><main>
 <div class="k">Gruppo 4 · Save the Children · 9 dicembre</div>
-<h1>L’insight, passo per passo</h1>
-<p>Quattro scelte. Ognuna parte da quello che avete raccolto. Toccate una carta, oppure scrivete la vostra versione: la frase si compone qui sotto.</p>
-<div class="frase" id="frase"></div>
+<h1>L’insight</h1>
+<p class="lead">Un insight è una verità sulle persone che non si vede subito. Quando la senti dici «è vero», e prima non ci avevi pensato. Di solito sta in una contraddizione: due cose vere che sembrano non stare insieme.</p>
 
-<div class="step"><div class="n">1</div><h2>Chi è la persona?</h2><p class="s">Una persona sola, concreta.</p><div class="opts" data-k="chi">
-<button class="opt on" data-v="Anna, 16 anni, terza superiore a Messina"><span class="ic">🎓</span><span class="t">Anna, 16 anni, Messina</span><span class="src">la vostra scheda</span></button>
-<button class="opt" data-v="Alessandro, 14 anni, il chiudi fila"><span class="ic">🚪</span><span class="t">Alessandro, 14 anni, il chiudi fila</span><span class="src">«Se succede qualcosa io muoio 100% perché sono il chiudi fila»</span></button>
-<button class="opt" data-v="Una ragazza di 16-17 anni, come la maggior parte di chi vi ha risposto"><span class="ic">📱</span><span class="t">Una ragazza di 16-17 anni</span><span class="src">26 su 62 risposte: la fascia più grande</span></button>
-</div><div class="own"><input placeholder="oppure scrivete la vostra persona" data-own="chi"></div></div>
+<div class="ins">
+<div class="card"><div class="top"><div class="k">Insight 1 · la curiosità e la noia</div><p>«Il clima mi interessa quando lo vedo succedere nella mia strada. Quando qualcuno me lo spiega, mi annoia.»</p></div>
+<div class="vs"><div><b>53 su 63</b>mi incuriosisce vedere come cambia un luogo che conosco a causa di un agente atmosferico</div><span>×</span><div><b>30 su 62</b>i video con esperti che parlano di clima mi annoiano</div></div>
+<p class="poi">Porta a idee che partono dal quartiere, da quello che si vede con i propri occhi.</p></div>
+<div class="card"><div class="top"><div class="k">Insight 2 · ridere per difendersi</div><p>«Rido della prova di evacuazione perché prenderla sul serio, davanti agli altri, vorrebbe dire ammettere che ho paura.»</p></div>
+<div class="vs"><div><b>«</b>Le prove di evacuazione le prendiamo sul ridere» · «Se succede qualcosa io muoio 100% perché sono il chiudi fila»</div><span>×</span><div><b>«</b>Fare qualcosa per l’ambiente è da bambini» · «esporsi è figo, ma solo online»</div></div>
+<p class="poi">Va dritto al cuore della vostra mappa: dal sapere al saper agire, senza sembrare bambini.</p></div>
+</div>
 
-<div class="step"><div class="n">2</div><h2>Quando? Il momento</h2><p class="s">Un istante preciso nella sua giornata.</p><div class="opts" data-k="quando">
-<button class="opt" data-v="suona l’allarme della prova di evacuazione"><span class="ic">🔔</span><span class="t">suona l’allarme della prova di evacuazione</span><span class="src">«Le prove di evacuazione le prendiamo sul ridere»</span></button>
-<button class="opt" data-v="vedo il mio quartiere cambiare dopo un temporale"><span class="ic">🌧️</span><span class="t">vedo il mio quartiere cambiare dopo un temporale</span><span class="src">53 su 63: mi incuriosisce vedere come cambia un luogo che conosco</span></button>
-<button class="opt" data-v="a scuola si parla di clima"><span class="ic">🏫</span><span class="t">a scuola si parla di clima</span><span class="src">«Facciamo educazione civica ma prendiamo tutti 10 senza studiare»</span></button>
-<button class="opt" data-v="scrollo e passa un video sul clima"><span class="ic">📲</span><span class="t">scrollo e passa un video sul clima</span><span class="src">TikTok e Instagram: dove si informano</span></button>
-</div><div class="own"><input placeholder="oppure: Quando…" data-own="quando"></div></div>
+<div class="prova"><h2>La prova dell’«è vero»</h2><ol>
+<li>Sceglietene una, oppure tenetele tutte e due.</li>
+<li>Riscrivetela con parole vostre: una frase sola, in prima persona.</li>
+<li>Leggetela a un altro gruppo. Se dicono «è vero, non ci avevo pensato», è un insight. Se dicono «sì, lo sapevamo», è ancora una descrizione: cercate un’altra contraddizione nei vostri dati.</li></ol></div>
 
-<div class="step"><div class="n">3</div><h2>Vorrei… Che cosa desidera?</h2><p class="s">Quello che vorrebbe davvero, in quel momento.</p><div class="opts" data-k="vorrei">
-<button class="opt" data-v="sapere davvero che cosa fare"><span class="ic">🧭</span><span class="t">sapere davvero che cosa fare</span><span class="src">la vostra mappa: «dal sapere al saper agire»</span></button>
-<button class="opt" data-v="capire che cosa sta succedendo"><span class="ic">🔍</span><span class="t">capire che cosa sta succedendo</span><span class="src">la curiosità per i luoghi che cambiano</span></button>
-<button class="opt" data-v="fare qualcosa anche io"><span class="ic">✊</span><span class="t">fare qualcosa anche io</span><span class="src">«Noi ragazzi non sappiamo cosa fare per il cambiamento climatico»</span></button>
-<button class="opt" data-v="sentirmi uno che sa agire"><span class="ic">⭐</span><span class="t">sentirmi uno che sa agire</span><span class="src">la vostra parola: «principiante»</span></button>
-</div><div class="own"><input placeholder="oppure: vorrei…" data-own="vorrei"></div></div>
-
-<div class="step"><div class="n">4</div><h2>Ma… che cosa la blocca?</h2><p class="s">Il cuore dell’insight. Deve venire da un dato o da una frase che avete raccolto.</p><div class="opts" data-k="ma">
-<button class="opt" data-v="se la prendo sul serio davanti ai miei compagni sembro una bambina"><span class="ic">😶</span><span class="t">se la prendo sul serio sembro una bambina</span><span class="src">«Fare qualcosa per l’ambiente è da bambini» · «esporsi è figo, ma solo online»</span></button>
-<button class="opt" data-v="i video degli esperti mi annoiano"><span class="ic">🥱</span><span class="t">i video degli esperti mi annoiano</span><span class="src">30 su 62: i video con esperti sul clima mi annoiano</span></button>
-<button class="opt" data-v="quando un adulto usa le nostre parole suona falso"><span class="ic">🙄</span><span class="t">quando un adulto usa le nostre parole suona falso</span><span class="src">46 su 63: una pubblicità con le parole dei miei amici suona strana</span></button>
-<button class="opt" data-v="nessuno mi ha mai insegnato che cosa fare davvero"><span class="ic">🤷</span><span class="t">nessuno mi ha insegnato che cosa fare</span><span class="src">«l’ho studiata solo per prendere un bel voto, ma non mi ricordo più niente»</span></button>
-</div><div class="own"><input placeholder="oppure: ma…" data-own="ma"></div></div>
-
-<div class="step"><div class="n">5</div><h2>La vostra frase</h2><p class="s">Riscrivetela con parole vostre, come la direbbe la persona.</p>
-<textarea id="fin"></textarea>
-<ul class="check"><li>È detta in prima persona, come la direbbe lei o lui?</li><li>Il «ma» viene da un dato o da una frase che avete raccolto? Da quale?</li><li>Si può immaginare una scena, un luogo, un momento?</li></ul>
+<div class="step"><h2>La vostra frase</h2>
+<textarea id="fin" placeholder="Il vostro insight, con parole vostre"></textarea>
 <button class="btn" id="manda">Manda l’insight alla prof</button><p id="ok"></p></div>
 </main>
 <script>
-const S={chi:'Anna, 16 anni, terza superiore a Messina',quando:'',vorrei:'',ma:''},fr=document.getElementById('frase'),fin=document.getElementById('fin');let touched=false;
-const ph=(x,l)=>x?`<b>${x}</b>`:`<span class="v">${l}</span>`;
-function draw(){fr.innerHTML=`<div style="font:500 12px DM Mono,monospace;letter-spacing:.14em;text-transform:uppercase;color:#9a948a;margin-bottom:8px">${S.chi}</div>«Quando ${ph(S.quando,'…')}, vorrei ${ph(S.vorrei,'…')}, ma ${ph(S.ma,'…')}.»`;if(!touched)fin.value=`Quando ${S.quando||'…'}, vorrei ${S.vorrei||'…'}, ma ${S.ma||'…'}.`}
-document.querySelectorAll('.opts').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;g.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));S[g.dataset.k]=b.dataset.v;draw()}));
-document.querySelectorAll('[data-own]').forEach(i=>i.addEventListener('input',()=>{const k=i.dataset.own;if(i.value.trim()){S[k]=i.value.trim();document.querySelectorAll(`.opts[data-k="${k}"] .opt`).forEach(x=>x.classList.remove('on'))}draw()}));
-fin.addEventListener('input',()=>touched=true);
-document.getElementById('manda').onclick=async()=>{const t=fin.value.trim();if(!t)return;try{await fetch('https://ntfy.sh/ied-design4-l5-dfcfe6a98c',{method:'POST',body:JSON.stringify({k:'r',s:'insight',t,g:'gruppo 4'})});document.getElementById('ok').textContent='Mandato. Ora ditelo ad alta voce.'}catch(x){document.getElementById('ok').textContent='Non è partito: riprovate.'}};
-draw();
+document.getElementById('manda').onclick=async()=>{const t=document.getElementById('fin').value.trim();if(!t)return;try{await fetch('https://ntfy.sh/ied-design4-l5-dfcfe6a98c',{method:'POST',body:JSON.stringify({k:'r',s:'insight',t,g:'gruppo 4'})});document.getElementById('ok').textContent='Mandato. Ora ditelo ad alta voce.'}catch(x){document.getElementById('ok').textContent='Non è partito: riprovate.'}};
 </script></body></html>
