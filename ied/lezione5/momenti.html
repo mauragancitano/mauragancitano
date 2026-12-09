@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Il momento · Lezione 5</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Familjen+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@500&display=swap">
+<style>
+:root{--ink:#1B1711;--carta:#F7F1E4;--g1:#C8457F;--g2:#3F72C4;--g3:#E3A63A;--g4:#3EA377;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--carta);color:var(--ink);font-family:"Familjen Grotesk",system-ui,sans-serif;padding:3vw 3vw 5vw}
+.k{font:500 max(11px,.9vw) "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#6E6A62}
+h1{font:400 max(30px,4.2vw)/1.05 Marcellus,serif;margin:.4vw 0 2.6vw}
+.tab{display:flex;gap:1vw;margin-bottom:2vw}.tab button{font:600 max(14px,1.2vw) "Familjen Grotesk";border:0;border-radius:99px;padding:.8vw 1.8vw;background:#e8e0cf;cursor:pointer}.tab button.on{background:var(--ink);color:var(--carta)}
+.linea{position:relative;display:grid;gap:1.2vw;padding-top:1vw}
+.linea::before{content:"";position:absolute;left:4%;right:4%;top:calc(1vw + 4.2vw);height:.5vw;background:var(--ink);border-radius:1vw}
+.st{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center}
+.ic{width:8.4vw;height:8.4vw;border-radius:50%;background:#fff;border:.5vw solid var(--ink);display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.ic svg{width:4.6vw;height:4.6vw}
+.st h2{font:400 max(18px,2vw)/1.1 Marcellus,serif;margin:1vw 0 .3vw}
+.st .q{font-size:max(12px,1vw);color:#6E6A62;min-height:2.4em}
+.dato{margin-top:1vw;width:100%;border-radius:1vw;padding:1vw;text-align:left;color:#fff;font-size:max(12px,1.05vw);line-height:1.3;box-shadow:0 .4vw 1.2vw rgba(0,0,0,.12);transform:rotate(-1deg)}
+.dato:nth-child(even){transform:rotate(1.2deg)}
+.dato b{display:block;font:500 max(10px,.75vw) "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-bottom:.4vw}
+.dom{margin-top:3.4vw;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4vw}
+.dom div{background:var(--ink);color:var(--carta);border-radius:1.4vw;padding:1.8vw}
+.dom span{font:400 max(28px,4vw)/1 Marcellus,serif;color:var(--g3)}
+.dom p{font:400 max(18px,2vw)/1.15 Marcellus,serif;margin-top:.6vw}
+[hidden]{display:none!important}
+@media(max-width:760px){.linea{grid-template-columns:1fr!important}.linea::before{display:none}.ic{width:64px;height:64px;border-width:4px}.ic svg{width:34px;height:34px}.dom{grid-template-columns:1fr}}
+</style></head><body>
+<div class="k">Lezione 5 · Dal dato all’idea</div>
+<h1>Ogni dato è un momento</h1>
+<div class="tab"><button class="on" data-l="e">ellaOne · gruppi 1, 2, 3</button><button data-l="s">Save the Children · gruppo 4</button></div>
+
+<div class="linea" id="e" style="grid-template-columns:repeat(5,1fr)">
+ <div class="st"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1B1711" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2"/><circle cx="12" cy="12" r="4"/><path d="M11 10.5a1.5 1.5 0 1 1 2 1.4V13M12 15h0"/></svg></div><h2>Il dubbio</h2><p class="q">subito dopo</p></div>
+ <div class="st"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1B1711" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10.5 18.5h3"/><path d="M17.5 5.5a4 4 0 1 0 3 6" /></svg></div><h2>La ricerca</h2><p class="q">di notte, da sola, sul telefono</p>
+  <div class="dato" style="background:var(--g1)"><b>Gruppo 1</b>8 su 10 cercano online la domanda che si vergognano di fare</div></div>
+ <div class="st"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1B1711" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11v8H8l-4 3z"/><path d="M9 16v1h7l4 3v-9h-3"/></svg></div><h2>A chi lo dico</h2><p class="q">in chat, con un’amica</p>
+  <div class="dato" style="background:var(--g3)"><b>Gruppo 3</b>15 su 16 ne parlano con un’amica</div></div>
+ <div class="st"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1B1711" stroke-width="1.8" stroke-linecap="round"><path d="M3 21h18M5 21V9h14v12"/><path d="M12 11v6M9 14h6"/><path d="M3 9l2-5h14l2 5"/></svg></div><h2>La farmacia</h2><p class="q">davanti alla vetrina, al banco</p>
+  <div class="dato" style="background:var(--g2)"><b>Gruppo 2</b>6 su 10 vogliono una farmacia dove nessuno li conosce</div></div>
+ <div class="st"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1B1711" stroke-width="1.8" stroke-linecap="round"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9"/></svg></div><h2>L’attesa</h2><p class="q">i giorni dopo</p>
+  <div class="dato" style="background:var(--g3)"><b>Gruppo 3</b>14 su 15 provano ansia mentre aspettano</div></div>
+</div>
+
+<div class="linea" id="s" hidden style="grid-template-columns:repeat(4,1fr)">
+ <div class="st"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1B1711" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M12 7v7M9.5 11.5L12 14l2.5-2.5"/></svg></div><h2>Lo scroll</h2><p class="q">in autobus, a letto</p>
+  <div class="dato" style="background:var(--g4)"><b>Gruppo 4</b>39 su 61 skippano il brainrot</div>
+  <div class="dato" style="background:var(--g4)"><b>Gruppo 4</b>una pubblicità con le parole dei miei amici suona strana: 46 su 63</div></div>
+ <div class="st"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1B1711" stroke-width="1.8" stroke-linecap="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></div><h2>La scuola</h2><p class="q">in classe, in cortile</p></div>
+ <div class="st"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1B1711" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h0"/></svg></div><h2>La prova</h2><p class="q">quando suona l’allarme</p>
+  <div class="dato" style="background:var(--g4)"><b>Gruppo 4</b>«Le prove di evacuazione le prendiamo sul ridere»</div></div>
+ <div class="st"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1B1711" stroke-width="1.8" stroke-linecap="round"><path d="M7 15a4 4 0 1 1 .5-8 5 5 0 0 1 9.5 1.5A3.5 3.5 0 0 1 17 15z"/><path d="M8 18l-1 2M12 18l-1 2M16 18l-1 2"/></svg></div><h2>Il quartiere</h2><p class="q">dopo un temporale</p>
+  <div class="dato" style="background:var(--g4)"><b>Gruppo 4</b>53 su 63: mi incuriosisce vedere come cambia un luogo che conosco</div></div>
+</div>
+
+<div class="dom"><div><span>1</span><p>Chi è la persona, in quel momento?</p></div><div><span>2</span><p>Dove si trova, che cosa sta facendo?</p></div><div><span>3</span><p>Che cosa le servirebbe, lì?</p></div></div>
+<script>document.querySelectorAll('.tab button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab button').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('e').hidden=b.dataset.l!=='e';document.getElementById('s').hidden=b.dataset.l!=='s'})</script>
+</body></html>
