@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La ricerca · esempio di book</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Familjen+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@500&display=swap">
+<style>
+:root{--rosa:#C8457F;--ink:#1B1711;--carta:#F3EEE4;--grigio:#8a857c;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#2a2622;color:var(--ink);font-family:"Familjen Grotesk",system-ui,sans-serif;padding:28px 16px 60px}
+.intro{max-width:1100px;margin:0 auto 26px;color:#f3eee4}
+.intro .k{font:500 11px "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#E3A63A}
+.intro h1{font:400 clamp(30px,5vw,48px)/1.1 Marcellus,serif;margin:8px 0 10px}
+.intro p{max-width:62ch;line-height:1.5;opacity:.85}
+.sp{max-width:1100px;margin:0 auto 34px}
+.sp .cap{color:#d9d2c4;font:500 11px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.dp{display:grid;grid-template-columns:1fr 1fr;aspect-ratio:594/210;background:var(--carta);box-shadow:0 18px 40px rgba(0,0,0,.45);position:relative;container-type:inline-size}
+.dp::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2cqw;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(0,0,0,.10),transparent)}
+.pg{padding:4.2cqw 4cqw 3.4cqw;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.pg .num{position:absolute;bottom:1.8cqw;font:500 .9cqw "DM Mono",monospace;color:var(--grigio)}
+.pg:first-child .num{left:4cqw}.pg:last-child .num{right:4cqw}
+.run{font:500 .85cqw "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--rosa);margin-bottom:1.4cqw}
+h2{font:400 3.2cqw/1.05 Marcellus,serif;margin-bottom:1.4cqw}
+.tx{font-size:1.15cqw;line-height:1.5;max-width:36cqw}.tx+.tx{margin-top:.8cqw}
+.big{font:400 9cqw/1 Marcellus,serif;color:var(--rosa)}
+.rosa{background:var(--rosa);color:#fff}.rosa .run,.rosa .num{color:#fff;opacity:.8}
+.nero{background:var(--ink);color:var(--carta)}.nero .run{color:#E3A63A}.nero .num{color:#9a948a}
+.q{font:400 2.1cqw/1.2 Marcellus,serif}
+.mini{font-size:.95cqw;line-height:1.45;color:var(--grigio)}
+.indice li{list-style:none;display:flex;gap:1.2cqw;font-size:1.25cqw;padding:.55cqw 0;border-bottom:1px solid rgba(0,0,0,.12)}.indice b{font:500 1cqw "DM Mono",monospace;color:var(--rosa);width:2.4cqw}
+.img{width:100%;height:100%;object-fit:cover;border-radius:.4cqw}
+.ph{flex:1;border:.12cqw dashed rgba(0,0,0,.3);border-radius:.4cqw;display:flex;align-items:center;justify-content:center;text-align:center;font:500 .9cqw "DM Mono",monospace;color:var(--grigio);padding:1cqw;margin-top:1cqw}
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:1.2cqw;margin-top:1.2cqw}
+.pd div{border-radius:.5cqw;padding:1.2cqw;font-size:1.1cqw;line-height:1.4}
+.pd .a{background:#e4ded2;color:#6b665e;text-decoration:line-through;text-decoration-color:rgba(0,0,0,.3)}
+.pd .b{background:#fff}.pd small{display:block;font:500 .75cqw "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5cqw;text-decoration:none;color:var(--rosa)}
+.bar{display:grid;grid-template-columns:13cqw 1fr 4cqw;gap:1cqw;align-items:center;font-size:1.05cqw;margin:.7cqw 0}
+.bar i{display:block;height:1.5cqw;background:var(--rosa);border-radius:.2cqw}
+.bar span:last-child{font:500 1cqw "DM Mono",monospace;text-align:right}
+.voci{columns:2;column-gap:2cqw}.voci p{break-inside:avoid;font:400 1.35cqw/1.25 Marcellus,serif;margin-bottom:1.2cqw}
+.voci p::before{content:"«";color:var(--rosa)}.voci p::after{content:"»";color:var(--rosa)}
+.nota{max-width:1100px;margin:6px auto 0;color:#d9d2c4;font-size:14px;line-height:1.5}
+.ins{font:400 2.5cqw/1.2 Marcellus,serif}
+@media(max-width:700px){.dp{grid-template-columns:1fr;aspect-ratio:auto}.dp::after{display:none}.pg{aspect-ratio:297/210}}
+</style></head><body>
+<div class="intro"><div class="k">Design 4 · esempio, non un modello da copiare</div><h1>La sezione «La ricerca», come potrebbe essere</h1>
+<p>Un esempio costruito con i dati veri del gruppo 1. Doppie pagine in A4 orizzontale. Ogni gruppo la progetta nel proprio linguaggio grafico: qui conta che cosa c’è in ogni pagina, e che ogni pagina sia rielaborata. I riquadri tratteggiati sono le parti ancora da fare.</p></div>
+
+<div class="sp"><div class="cap">Doppia pagina 1 · apertura</div><div class="dp">
+<div class="pg nero"><div class="run">Sezione 2</div><div style="flex:1;display:flex;align-items:flex-end"><h2 style="font-size:6.5cqw;color:var(--carta)">La<br>ricerca</h2></div><p class="tx" style="color:#cfc8bb">Come abbiamo guardato: dal brief all’insight, con le persone.</p><div class="num">40</div></div>
+<div class="pg"><div class="run">Indice</div><ul class="indice">
+<li><b>01</b>Da dove siamo partiti</li><li><b>02</b>La mappa del progetto</li><li><b>03</b>Dal sapere al sentire</li><li><b>04</b>Il campo</li><li><b>05</b>I dati</li><li><b>06</b>Le voci</li><li><b>07</b>L’insight e la sua storia</li><li><b>08</b>Il focus group</li><li><b>09</b>Come è cambiato il nostro sguardo</li></ul><div class="num">41</div></div></div></div>
+
+<div class="sp"><div class="cap">Doppia pagina 2 · da dove siamo partiti</div><div class="dp">
+<div class="pg"><div class="run">01 · Da dove siamo partiti</div><h2>Il brief, con le nostre parole</h2>
+<p class="q">Far sapere a chi ha vent’anni che cosa fare, senza imbarazzo, nei cinque giorni in cui conta.</p>
+<p class="tx" style="margin-top:1.6cqw">L’11 novembre il brief ci sembrava un recinto: un medicinale, nessun claim fuori dal foglio illustrativo, mai rivolto ai minori. Le parole che abbiamo scritto quel giorno erano «delicato», «poco margine», «non superare i confini».</p><div class="num">42</div></div>
+<div class="pg rosa"><div class="run">Il limite</div><p class="q" style="font-size:3cqw">Chi decide che cosa sia una buona notizia?</p><p class="tx" style="margin-top:1.6cqw;color:#fff">La domanda da cui siamo partiti, nata studiando le campagne dei test di gravidanza: lo stesso risultato può essere una gioia o una paura, dipende da chi lo guarda.</p><div class="num">43</div></div></div></div>
+
+<div class="sp"><div class="cap">Doppia pagina 3 · la mappa del progetto</div><div class="dp">
+<div class="pg" style="padding:2cqw"><img class="img" src="gruppo1/mappa-2dic.jpg" alt="La mappa del progetto del gruppo 1"></div>
+<div class="pg"><div class="run">02 · La mappa del progetto</div><h2>Il cuore, e quello che abbiamo lasciato fuori</h2>
+<p class="q">Dall’averne sentito parlare al capire se mi riguarda.</p>
+<p class="tx" style="margin-top:1.4cqw">Avevamo 147 pagine di ricerca. Le abbiamo messe tutte su un foglio, raggruppate in isole, collegate con frecce. Il cuore è il momento in cui una ragazza capisce se quella cosa la riguarda.</p>
+<p class="tx"><b>Fuori, per ora:</b> i test di gravidanza, da cui eravamo partiti; le illusioni percettive di Escher e Turrell; il videogioco. Lasciarli fuori ci è costato, ma ci ha fatto vedere il progetto.</p><div class="num">45</div></div></div></div>
+
+<div class="sp"><div class="cap">Doppia pagina 4 · dal sapere al sentire</div><div class="dp">
+<div class="pg"><div class="run">03 · Dal sapere al sentire</div><h2>Le domande, prima e dopo</h2><p class="tx">A novembre le nostre domande chiedevano informazioni, e si rispondeva con sì o no. A dicembre le abbiamo trasformate in un gioco: «Non ho mai», «Obbligo o verità».</p>
+<div class="pd"><div class="a"><small>prima</small>Saresti imbarazzata a comprarla?</div><div class="b"><small>dopo</small>Il tuo cervello quando qualcuno scopre un segreto: quale scegli?</div>
+<div class="a"><small>prima</small>Ti sentiresti giudicata dal farmacista?</div><div class="b"><small>dopo</small>Hai una cosa super imbarazzante da raccontare. A chi la dici?</div></div><div class="num">46</div></div>
+<div class="pg" style="padding:2.4cqw;display:grid;grid-template-columns:1fr 1fr;gap:1cqw"><img class="img" src="gruppo1/q/q-4_6.jpg" alt=""><img class="img" src="gruppo1/q/q-5_1.jpg" alt=""><img class="img" src="gruppo1/q/q-3_4.jpg" alt=""><img class="img" src="gruppo1/q/q-4_4.jpg" alt=""></div></div></div>
+
+<div class="sp"><div class="cap">Doppia pagina 5 · il campo</div><div class="dp">
+<div class="pg"><div class="run">04 · Il campo</div><h2>Sabato 5 dicembre, fuori da IED</h2><p class="tx">In farmacia abbiamo fatto domande ai farmacisti e due messe in scena: prima un ragazzo, poi una ragazza, entrano a chiedere informazioni. Davanti a una scuola abbiamo lasciato i QR: nessuno voleva parlare, ma molti hanno risposto dal telefono.</p><div class="ph">Le vostre foto della giornata, con una riga di didascalia ciascuna</div><div class="num">48</div></div>
+<div class="pg"><div class="run">Che cosa abbiamo visto</div><div class="ph" style="margin-top:0">Le note del campo, riscritte: come ha reagito il farmacista al ragazzo e come alla ragazza, che cosa vi ha sorpreso, che cosa non ha funzionato</div><div class="num">49</div></div></div></div>
+
+<div class="sp"><div class="cap">Doppia pagina 6 · i dati</div><div class="dp">
+<div class="pg rosa"><div class="run">05 · I dati · 64 risposte</div><div class="big" style="color:#fff">8 su 10</div><p class="q" style="font-size:2.2cqw;margin-top:1cqw">hanno cercato online, o chiesto a una chat, una domanda che si vergognavano di fare ad alta voce.</p><p class="tx" style="margin-top:1.4cqw;color:#fff">49 su 63. La prima a cui si chiede è una macchina.</p><div class="num">50</div></div>
+<div class="pg"><div class="run">Il tuo cervello quando qualcuno scopre un segreto</div>
+<div class="bar"><span>«Dipende da chi l’ha scoperto»</span><i style="width:100%"></i><span>35</span></div>
+<div class="bar"><span>«Ora mi giudicheranno»</span><i style="width:43%"></i><span>15</span></div>
+<div class="bar"><span>«Vabbè, che sarà mai?»</span><i style="width:26%"></i><span>9</span></div>
+<div class="bar"><span>«Ora tutti parleranno di me»</span><i style="width:14%"></i><span>5</span></div>
+<p class="tx" style="margin-top:1.4cqw">Il giudizio conta, e dipende da chi guarda. A chi raccontano una cosa imbarazzante? Agli amici, 36. L’AI, 9, vale quasi quanto il partner, 10.</p>
+<p class="mini" style="margin-top:auto">Fonte: questionario del gruppo 1, 5-9 dicembre 2026, 64 risposte, 18-25 anni in maggioranza.</p><div class="num">51</div></div></div></div>
+
+<div class="sp"><div class="cap">Doppia pagina 7 · le voci</div><div class="dp">
+<div class="pg"><div class="run">06 · Le voci</div><h2>Le parole esatte delle persone</h2><p class="tx">Abbiamo chiesto: «Hai il potere di eliminare l’imbarazzo da un argomento. Quale scegli?»</p><div class="voci" style="margin-top:1.6cqw"><p>il ciclo mestruale, le ragazze non si devono vergognare di parlare di una cosa normale!</p><p>Malattie sessualmente trasmissibili e sintomi</p><p>sesso o in generale l’ambito intimo</p><p>fare uscire i tuoi pensieri più strani</p></div><div class="num">52</div></div>
+<div class="pg nero"><div class="run">Che cosa fanno tutti, e nessuno ammette</div><div class="voci" style="color:var(--carta)"><p>Parlare da soli</p><p>prendere il telefono e fare finta di parlare quando incroci una persona che non hai voglia di salutare</p><p>Piangere</p><p>Non saprei, in merito al sesso molte cose nessuno ammette di farle mentre poi le fanno eccome</p></div><div class="num">53</div></div></div></div>
+
+<div class="sp"><div class="cap">Doppia pagina 8 · l’insight e la sua storia</div><div class="dp">
+<div class="pg"><div class="run">07 · L’insight e la sua storia</div><h2>Prima</h2><p class="ins" style="color:#8a857c">«Quando dovrei prendere la pillola vorrei sentirmi sicura di quello che sto facendo, ma ho sentito molti falsi miti e sono incerta sulle conseguenze.»</p><p class="mini" style="margin-top:1.4cqw">2 dicembre. Francesca, 17 anni: minorenne, e con il tema dei falsi miti, che è di un altro gruppo.</p><div class="num">54</div></div>
+<div class="pg"><div class="run">Dopo i dati</div><h2>Ora</h2><div class="ph" style="flex:none;min-height:12cqw;font-size:1.1cqw">L’insight riscritto dal gruppo il 9 dicembre, con il «ma» che viene dai dati</div><p class="tx" style="margin-top:1.4cqw"><b>Che cosa è cambiato, e perché:</b> due o tre righe. Per esempio: «la paura del giudizio dipende da chi guarda, e intanto si chiede a una chat».</p><div class="num">55</div></div></div></div>
+
+<div class="sp"><div class="cap">Doppia pagina 9 · lo sguardo</div><div class="dp">
+<div class="pg"><div class="run">08 · Il focus group</div><div class="ph" style="margin-top:0">17 dicembre: chi c’era, che cosa hanno scelto e respinto, una frase per persona</div><div class="num">56</div></div>
+<div class="pg"><div class="run">09 · Come è cambiato il nostro sguardo</div><div class="ph" style="margin-top:0">8 gennaio: un testo di circa 3.000 battute. Che cosa guardavamo l’11 novembre, che cosa vediamo adesso</div><div class="num">57</div></div></div></div>
+
+<p class="nota">Le parti scritte qui sono esempi. Nel book del gruppo ogni testo va scritto da voi, e la grafica segue il linguaggio visivo del vostro progetto.</p>
+</body></html>
