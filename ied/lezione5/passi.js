@@ -68,10 +68,16 @@ window.PASSI=[
 {
 "id": "fine",
 "ora": "15:20",
-"tit": "Il 17 dicembre",
-"q": "Il focus group: chi invitate, come lo contattate.",
+"tit": "Per il 17 dicembre",
+"q": "Dieci minuti a gruppo, per presentare:",
 "tipo": "nessuno",
-"timer": 25
+"timer": 25,
+"domande": [
+"L’insight, in una frase.",
+"Il concept che ne nasce.",
+"I dati che li sostengono: tre numeri e una frase vera di una persona.",
+"Le immagini della vostra ricerca visiva, per costruire i territori di concept."
+]
 }
 ];
 window.CHIARE=["Sensitivity","Feeling","Ecstasy","Enchantment","Loosing control","Dream","Freedom","Awkward","Truth","Bodies","Hybridization","Non-human","Cyborg","Transformation","Care","Organisms","Migration","Desire","Joy","Identities","Myths","Celebrations","Foreigner","Rebellion","Play","Multiple temporalities","World building","Imagination","Collective rituals","Collective memories","Reparation","Adaptability","Disruption","Counter-narratives","Agency","Togetherness","Interdependence","Commoning practices","Ethics","Peace","Urban rituals","Activism","Ecosystems"];
