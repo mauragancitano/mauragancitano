@@ -1,88 +1,73 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>L’insight · Gruppo 4</title><meta name="robots" content="noindex">
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Montare l’insight · Gruppo 4</title><meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Familjen+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@500&display=swap">
 <style>
-:root{--c:#3EA377;--ink:#1B1711;--carta:#F7F1E4;color-scheme:light}*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--carta);color:var(--ink);font-family:"Familjen Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.45}
-.bar{height:8px;background:var(--c)}main{max-width:980px;margin:0 auto;padding:28px 16px 80px}
+:root{--c:#3EA377;--a:#3EA377;--b:#C8457F;--d:#3F72C4;--ink:#1B1711;--carta:#F7F1E4;color-scheme:light}*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--carta);color:var(--ink);font-family:"Familjen Grotesk",system-ui,sans-serif;font-size:16px;line-height:1.4}
+.bar{height:8px;background:var(--c)}main{max-width:1200px;margin:0 auto;padding:24px 16px 80px}
 .k{font:500 11px "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#6E6A62}
-h1{font:400 clamp(32px,5vw,52px)/1.05 Marcellus,serif;margin:8px 0 10px}
-.lead{font:400 clamp(20px,2.6vw,28px)/1.3 Marcellus,serif;max-width:40ch}
-.ins{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0}
-.card{background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
-.card .top{background:var(--ink);color:var(--carta);padding:24px}
-.card .top .k{color:#7fd3ad}
-.card .top p{font:400 clamp(22px,2.8vw,30px)/1.22 Marcellus,serif;margin-top:10px}
-.card .vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:18px 20px}
-.card .vs div{background:#F2ECDF;border-radius:14px;padding:12px;font-size:15px;line-height:1.35}
-.card .vs b{display:block;font:400 30px/1 Marcellus,serif;color:var(--c);margin-bottom:4px}
-.card .vs span{font:400 30px Marcellus,serif;color:#9a948a}
-.card .poi{padding:0 20px 20px;font-size:15px;color:#4a463f}
-.prova{background:var(--c);color:#fff;border-radius:22px;padding:24px;margin:10px 0 26px}
-.prova h2{font:400 28px Marcellus,serif;margin-bottom:8px}.prova ol{margin-left:22px}.prova li{margin:6px 0}
-.step{background:#fff;border-radius:22px;padding:22px}
-.step h2{font:400 28px Marcellus,serif;margin-bottom:6px}
-textarea{width:100%;min-height:120px;font:400 24px/1.3 Marcellus,serif;padding:14px;border:2px solid #e5ddcb;border-radius:14px;margin-top:10px}
-.btn{font:600 18px "Familjen Grotesk";background:var(--c);color:#fff;border:0;border-radius:14px;padding:14px 20px;cursor:pointer;margin-top:10px}
-#ok{margin-top:10px;font-weight:600;color:var(--c)}
-@media(max-width:760px){.ins{grid-template-columns:1fr}}
-.passo{background:#fff;border-radius:22px;padding:22px;margin:16px 0;border-left:10px solid var(--c)}
-.passo .nn{font:400 44px/1 Marcellus,serif;color:var(--c)}.passo h2{font:400 28px/1.1 Marcellus,serif;margin:4px 0 6px}.passo p.s{color:#4a463f;margin-bottom:12px}
-.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-.chip{border:2px solid #e5ddcb;background:#fdfbf6;border-radius:16px;padding:14px;cursor:pointer;text-align:left;font:inherit;color:inherit}
-.chip b{display:block;font:400 26px/1 Marcellus,serif;color:var(--c);margin-bottom:4px}.chip.on{border-color:var(--c);background:#e7f5ee}
-.coppia{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-top:14px}.coppia div{background:var(--ink);color:var(--carta);border-radius:16px;padding:16px;min-height:90px;font:400 20px/1.25 Marcellus,serif}.coppia span{font:400 34px Marcellus,serif;color:#9a948a}
-.aiuto{background:#F2ECDF;border-radius:14px;padding:12px 14px;margin-top:10px;font-size:15px}
-.modelli li{margin:6px 0 0 22px;font:400 20px/1.3 Marcellus,serif}
-details.es{background:#fff;border-radius:22px;padding:18px 22px;margin:16px 0}details.es summary{cursor:pointer;font:400 24px Marcellus,serif}
-@media(max-width:760px){.coppia{grid-template-columns:1fr}}
+h1{font:400 clamp(32px,5vw,52px)/1.05 Marcellus,serif;margin:6px 0 8px}
+.lead{font:400 clamp(18px,2.2vw,24px)/1.3 Marcellus,serif;max-width:52ch;margin-bottom:18px}
+.banco{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--carta);border-radius:0 0 22px 22px;padding:18px 22px;margin:0 -16px 20px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.banco .f{font:400 clamp(20px,3vw,34px)/1.2 Marcellus,serif;min-height:1.3em}
+.banco .f i{font-style:normal;border-bottom:3px solid}
+.banco .f .ga{border-color:var(--a);color:#8fe0bb}.banco .f .gb{border-color:var(--b);color:#f3a2c6}.banco .f .gd{border-color:var(--d);color:#a8c4f0}
+.banco .f .vu{color:#6b665e}
+.banco button{font:600 16px "Familjen Grotesk";background:var(--c);color:#fff;border:0;border-radius:12px;padding:10px 16px;margin-top:10px;cursor:pointer}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.col{background:#fff;border-radius:20px;padding:16px;border-top:8px solid var(--x)}
+.col h2{font:400 24px Marcellus,serif;margin-bottom:2px}.col p.s{font-size:14px;color:#6E6A62;margin-bottom:10px}
+.pz{display:block;width:100%;text-align:left;font:inherit;color:inherit;border:2px solid #e5ddcb;background:#fdfbf6;border-radius:14px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.pz .t{font:400 18px/1.25 Marcellus,serif}.pz .src{display:block;font:500 10.5px "DM Mono",monospace;color:#6E6A62;margin-top:4px}
+.pz.on{border-color:var(--x);background:color-mix(in srgb,var(--x) 12%,#fff)}
+.lista{margin-top:22px;background:#fff;border-radius:20px;padding:18px}
+.lista h2{font:400 26px Marcellus,serif}.lista p.s{color:#6E6A62;font-size:14px;margin-bottom:8px}
+.it{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;border-top:1px solid #eee5d3;padding:10px 0}
+.it .n{font:400 26px Marcellus,serif;color:var(--c)}.it textarea{width:100%;font:400 20px/1.3 Marcellus,serif;border:1px solid #e5ddcb;border-radius:10px;padding:8px;min-height:60px}
+.it .az{display:flex;flex-direction:column;gap:6px}.it .az button{font:600 13px "Familjen Grotesk";border:0;border-radius:10px;padding:8px 10px;cursor:pointer}
+.manda{background:var(--c);color:#fff}.via{background:#F2ECDF}
+.prova{background:var(--c);color:#fff;border-radius:20px;padding:18px 22px;margin-top:16px}.prova h2{font:400 24px Marcellus,serif}.prova li{margin:4px 0 0 22px}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
 </style></head><body><div class="bar"></div><main>
 <div class="k">Gruppo 4 · Save the Children · 9 dicembre</div>
-<h1>L’insight</h1>
-<p class="lead" style="margin-bottom:6px">Un insight è una verità sulle persone che non si vede subito. Quando la senti dici «è vero», e prima non ci avevi pensato. Di solito sta in una contraddizione: due cose vere che sembrano non stare insieme.</p>
-
-
-<div class="passo"><div class="nn">1</div><h2>Due cose vere che non stanno insieme</h2>
-<p class="s">Qui sotto ci sono sei cose che avete scoperto voi. Toccatene due che, messe vicine, vi sembrano strane: tutte e due vere, eppure in contrasto.</p>
-<div class="chips" id="chips">
-<button class="chip" data-v="53 su 63: mi incuriosisce vedere come cambia un luogo che conosco"><b>53 su 63</b>mi incuriosisce vedere come cambia un luogo che conosco dopo un temporale</button>
-<button class="chip" data-v="30 su 62: i video con esperti sul clima mi annoiano"><b>30 su 62</b>i video con esperti che parlano di clima mi annoiano</button>
-<button class="chip" data-v="«Le prove di evacuazione le prendiamo sul ridere»"><b>«</b>Le prove di evacuazione le prendiamo sul ridere</button>
-<button class="chip" data-v="«Se succede qualcosa io muoio 100% perché sono il chiudi fila»"><b>«</b>Se succede qualcosa io muoio 100% perché sono il chiudi fila</button>
-<button class="chip" data-v="«Fare qualcosa per l’ambiente è da bambini»"><b>«</b>Fare qualcosa per l’ambiente è da bambini</button>
-<button class="chip" data-v="«Esporsi è figo, ma solo online»"><b>«</b>Esporsi è figo, ma solo online</button>
+<h1>Montare l’insight</h1>
+<p class="lead">Un insight ha tre pezzi: che cosa fanno le persone, che cosa c’è sotto, quando o davanti a chi. Prendete un pezzo per colonna e montate la frase. Montatene più di una: poi le confrontate.</p>
+<div class="banco"><div class="k" style="color:#9a948a">Il banco di montaggio</div><div class="f" id="f"></div><button id="add">Aggiungi alla lista ↓</button></div>
+<div class="cols">
+<div class="col" style="--x:var(--a)"><h2>1 · Che cosa fanno</h2><p class="s">Il comportamento, visto o raccontato.</p><div data-k="a">
+<button class="pz" data-v="Rido della prova di evacuazione"><span class="t">Rido della prova di evacuazione</span><span class="src">«le prendiamo sul ridere»</span></button>
+<button class="pz" data-v="Skippo i video degli esperti sul clima"><span class="t">Skippo i video degli esperti sul clima</span><span class="src">30 su 62 si annoiano</span></button>
+<button class="pz" data-v="Filmo la mia strada quando si allaga"><span class="t">Filmo la mia strada quando si allaga</span><span class="src">53 su 63: mi incuriosisce come cambia un luogo che conosco</span></button>
+<button class="pz" data-v="Dico che l’ambiente è una cosa da bambini"><span class="t">Dico che l’ambiente è una cosa da bambini</span><span class="src">«fare qualcosa per l’ambiente è da bambini»</span></button>
+<button class="pz" data-v="Mi espongo solo online"><span class="t">Mi espongo solo online</span><span class="src">«esporsi è figo, ma solo online»</span></button>
+<button class="pz" data-v="Scherzo sul fatto che sono il chiudi fila"><span class="t">Scherzo sul fatto che sono il chiudi fila</span><span class="src">«io muoio 100%, sono il chiudi fila»</span></button>
+</div></div>
+<div class="col" style="--x:var(--d)"><h2>2 · Quando, davanti a chi</h2><p class="s">Il momento o lo sguardo degli altri.</p><div data-k="d">
+<button class="pz" data-v="davanti ai miei compagni"><span class="t">davanti ai miei compagni</span><span class="src">la classe, il cortile</span></button>
+<button class="pz" data-v="quando a parlare è un adulto"><span class="t">quando a parlare è un adulto</span><span class="src">46 su 63: una pubblicità con le nostre parole suona strana</span></button>
+<button class="pz" data-v="quando succede nel mio quartiere"><span class="t">quando succede nel mio quartiere</span><span class="src">il quartiere dopo un temporale</span></button>
+<button class="pz" data-v="quando suona l’allarme"><span class="t">quando suona l’allarme</span><span class="src">la prova di evacuazione</span></button>
+<button class="pz" data-v="quando sono da solo con il telefono"><span class="t">quando sono da solo con il telefono</span><span class="src">TikTok e Instagram, dove si informano</span></button>
+</div></div>
+<div class="col" style="--x:var(--b)"><h2>3 · Che cosa c’è sotto</h2><p class="s">L’emozione o il motivo che non si dice.</p><div data-k="b">
+<button class="pz" data-v="perché ho paura e non voglio che si veda"><span class="t">perché ho paura e non voglio che si veda</span><span class="src">la risata come difesa</span></button>
+<button class="pz" data-v="perché prenderlo sul serio mi farebbe sembrare un bambino"><span class="t">perché prenderlo sul serio mi farebbe sembrare un bambino</span><span class="src">«è da bambini»</span></button>
+<button class="pz" data-v="perché quando me lo spiegano diventa una lezione"><span class="t">perché quando me lo spiegano diventa una lezione</span><span class="src">«ci prendiamo tutti 10 senza studiare»</span></button>
+<button class="pz" data-v="perché lì lo vedo succedere davvero"><span class="t">perché lì lo vedo succedere davvero</span><span class="src">la curiosità per i luoghi che cambiano</span></button>
+<button class="pz" data-v="perché non so che cosa potrei fare io"><span class="t">perché non so che cosa potrei fare io</span><span class="src">«noi ragazzi non sappiamo cosa fare»</span></button>
+<button class="pz" data-v="perché online posso esserci senza metterci la faccia"><span class="t">perché online posso esserci senza metterci la faccia</span><span class="src">la vostra analisi dei trend</span></button>
+</div></div>
 </div>
-<div class="coppia"><div id="a">tocca una carta</div><span>×</span><div id="b">tocca un’altra carta</div></div></div>
-
-<div class="passo"><div class="nn">2</div><h2>Perché sono vere tutte e due?</h2>
-<p class="s">Leggete ad alta voce queste spiegazioni. Sceglietene una, quella che vi sembra più vera per i ragazzi che avete ascoltato. Potete correggerla dopo.</p>
-<div class="chips" id="sp">
-<button class="chip" data-f="Il clima mi interessa quando lo vedo succedere nella mia strada. Quando qualcuno me lo spiega, mi annoia."><b>👀</b>Da vicino è reale e lo vedo io. Spiegato da un adulto diventa una lezione.</button>
-<button class="chip" data-f="Rido della prova di evacuazione perché prenderla sul serio, davanti agli altri, vorrebbe dire ammettere che ho paura."><b>😅</b>Ridere protegge: prenderla sul serio vorrebbe dire ammettere che si ha paura.</button>
-<button class="chip" data-f="Ci tengo all’ambiente, ma lo faccio vedere solo online, dove nessuno mi guarda in faccia."><b>📱</b>Davanti agli altri ci si vergogna. Online nessuno ti guarda in faccia.</button>
-<button class="chip" data-f="So che sono io quello che resta indietro, e proprio per questo ci scherzo sopra."><b>🚪</b>Si scherza su quello che fa più paura: essere l’ultimo, il chiudi fila.</button>
-<button class="chip" data-f="Mi sembra da bambini occuparmi del clima a scuola, ma mi incuriosisce quando cambia il posto dove vivo."><b>🏠</b>A scuola è un compito. Nel quartiere è la mia vita.</button>
-</div>
-<div class="aiuto">Nessuna vi convince? Scrivete la vostra spiegazione al passo 3.</div></div>
-
-<div class="passo"><div class="nn">3</div><h2>La frase, come la direbbe Anna</h2>
-<p class="s">Qui compare la frase della spiegazione che avete scelto. Cambiatela con parole vostre: deve sembrare detta da un ragazzo o una ragazza, non da un professore.</p>
-<textarea id="fin" placeholder="Scegliete una spiegazione al passo 2, oppure scrivete qui la vostra frase"></textarea></div>
-
-<div class="passo"><div class="nn">4</div><h2>La prova dell’«è vero»</h2>
-<p class="s">Leggete la frase a un altro gruppo. Se dicono «è vero, non ci avevo pensato», è un insight. Se dicono «sì, lo sapevamo», tornate al passo 1 e provate un’altra coppia.</p></div>
-<div class="step"><h2>5 · Mandatela</h2><p>Quando ha passato la prova dell’«è vero».</p>
-<button class="btn" id="manda">Manda l’insight alla prof</button><p id="ok"></p></div>
-<details class="es"><summary>Bloccati? Due esempi dai vostri dati</summary><div style="margin-top:12px"><div class="ins">
-<div class="card"><div class="top"><div class="k">Insight 1 · la curiosità e la noia</div><p>«Il clima mi interessa quando lo vedo succedere nella mia strada. Quando qualcuno me lo spiega, mi annoia.»</p></div>
-<div class="vs"><div><b>53 su 63</b>mi incuriosisce vedere come cambia un luogo che conosco a causa di un agente atmosferico</div><span>×</span><div><b>30 su 62</b>i video con esperti che parlano di clima mi annoiano</div></div>
-<p class="poi">Porta a idee che partono dal quartiere, da quello che si vede con i propri occhi.</p></div>
-<div class="card"><div class="top"><div class="k">Insight 2 · ridere per difendersi</div><p>«Rido della prova di evacuazione perché prenderla sul serio, davanti agli altri, vorrebbe dire ammettere che ho paura.»</p></div>
-<div class="vs"><div><b>«</b>Le prove di evacuazione le prendiamo sul ridere» · «Se succede qualcosa io muoio 100% perché sono il chiudi fila»</div><span>×</span><div><b>«</b>Fare qualcosa per l’ambiente è da bambini» · «esporsi è figo, ma solo online»</div></div>
-<p class="poi">Va dritto al cuore della vostra mappa: dal sapere al saper agire, senza sembrare bambini.</p></div>
-</div>
-
-</div></details></main>
-<script>let sel=[];document.getElementById("sp").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;document.querySelectorAll("#sp .chip").forEach(x=>x.classList.toggle("on",x===c));document.getElementById("fin").value=c.dataset.f;document.getElementById("fin").scrollIntoView({behavior:"smooth",block:"center"})});document.getElementById("chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;if(c.classList.contains("on")){c.classList.remove("on");sel=sel.filter(x=>x!==c)}else{sel.push(c);c.classList.add("on");if(sel.length>2){sel[0].classList.remove("on");sel.shift()}}document.getElementById("a").textContent=sel[0]?sel[0].dataset.v:"tocca una carta";document.getElementById("b").textContent=sel[1]?sel[1].dataset.v:"tocca un’altra carta"});
-document.getElementById('manda').onclick=async()=>{const t=document.getElementById('fin').value.trim();if(!t)return;try{await fetch('https://ntfy.sh/ied-design4-l5-dfcfe6a98c',{method:'POST',body:JSON.stringify({k:'r',s:'insight',t,g:'gruppo 4'})});document.getElementById('ok').textContent='Mandato. Ora ditelo ad alta voce.'}catch(x){document.getElementById('ok').textContent='Non è partito: riprovate.'}};
+<div class="lista"><h2>I vostri insight</h2><p class="s">Ogni frase montata finisce qui. Riscrivetela con parole vostre: deve suonare come la direbbe un ragazzo.</p><div id="lista"></div></div>
+<div class="prova"><h2>Poi, la prova dell’«è vero»</h2><ol><li>Leggete i vostri insight a un altro gruppo.</li><li>Tenete quelli che fanno dire «è vero, non ci avevo pensato».</li><li>Mandate alla prof quello che regge di più.</li></ol></div>
+</main>
+<script>
+const S={a:'',b:'',d:''},F=document.getElementById('f'),L=document.getElementById('lista');let n=0;
+function frase(){return [S.a,S.d,S.b].filter(Boolean).join(' ')}
+function draw(){F.innerHTML=(S.a?`<i class="ga">${S.a}</i>`:'<span class="vu">che cosa fanno</span>')+' '+(S.d?`<i class="gd">${S.d}</i>`:'<span class="vu">quando, davanti a chi</span>')+' '+(S.b?`<i class="gb">${S.b}</i>`:'<span class="vu">che cosa c’è sotto</span>')+'.'}
+document.querySelectorAll('[data-k]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.pz');if(!b)return;const on=b.classList.contains('on');g.querySelectorAll('.pz').forEach(x=>x.classList.remove('on'));S[g.dataset.k]=on?'':(b.classList.add('on'),b.dataset.v);draw()}));
+document.getElementById('add').onclick=()=>{if(!S.a||!S.b)return;n++;const d=document.createElement('div');d.className='it';d.innerHTML=`<span class="n">${n}</span><textarea>«${frase()}.»</textarea><div class="az"><button class="manda">Manda alla prof</button><button class="via">Togli</button></div>`;L.appendChild(d);
+d.querySelector('.via').onclick=()=>d.remove();d.querySelector('.manda').onclick=async e=>{const t=d.querySelector('textarea').value.trim();try{await fetch('https://ntfy.sh/ied-design4-l5-dfcfe6a98c',{method:'POST',body:JSON.stringify({k:'r',s:'insight',t,g:'gruppo 4'})});e.target.textContent='Mandato ✓'}catch(x){e.target.textContent='Riprova'}};
+document.querySelectorAll('.pz.on').forEach(x=>x.classList.remove('on'));S.a=S.b=S.d='';draw();d.scrollIntoView({behavior:'smooth',block:'center'})};
+draw();
 </script></body></html>
