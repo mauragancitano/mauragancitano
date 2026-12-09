@@ -59,10 +59,11 @@ window.PASSI=[
 "id": "insight",
 "ora": "14:50",
 "tit": "L’insight definitivo",
-"q": "Quando… vorrei… ma… Ad alta voce.",
-"tipo": "nessuno",
+"q": "Scrivetelo e mandatelo da qui. Poi ditelo ad alta voce.",
+"tipo": "frasi",
 "timer": 30,
-"fig": "<div style=\"font:400 44px/1.15 Marcellus,serif;background:#C8457F;color:#fff;border-radius:14px;padding:30px\">Quando <span style=\"opacity:.6\">…</span> vorrei <span style=\"opacity:.6\">…</span> ma <span style=\"opacity:.6\">…</span></div>"
+"fig": "<div style=\"font:400 44px/1.15 Marcellus,serif;background:#C8457F;color:#fff;border-radius:14px;padding:30px\">Quando <span style=\"opacity:.6\">…</span> vorrei <span style=\"opacity:.6\">…</span> ma <span style=\"opacity:.6\">…</span></div>",
+"ph": "gruppo N: Quando… vorrei… ma…"
 },
 {
 "id": "fine",
