@@ -7,7 +7,8 @@ window.PASSI=[
 "tit": "Dove stiamo andando",
 "q": "La sezione «La ricerca» del vostro book: poco testo, molte immagini, molte idee.",
 "tipo": "nessuno",
-"timer": 15
+"timer": 15,
+"fig": "<img src=\"img/book-dati.jpg\" alt=\"\" style=\"width:100%;border-radius:12px;display:block\">"
 },
 {
 "id": "risultati",
@@ -20,7 +21,8 @@ window.PASSI=[
 "Che cosa vi aspettavate?",
 "Che cosa ci dice sulle persone?",
 "Quale frase vi colpisce?"
-]
+],
+"fig": "<div style=\"display:grid;grid-template-columns:repeat(4,1fr);gap:10px\"><img src=\"../gruppo1/q/q-4_6.jpg\" alt=\"\" style=\"width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px\"><img src=\"../gruppo2/q/chat-2.jpg\" alt=\"\" style=\"width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px\"><img src=\"../gruppo3/q/momento1.jpg\" alt=\"\" style=\"width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px\"><img src=\"../gruppo4/q/c5.jpg\" alt=\"\" style=\"width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px\"></div>"
 },
 {
 "id": "pausa",
@@ -41,7 +43,8 @@ window.PASSI=[
 "Chi è la persona, in quel momento?",
 "Dove si trova, che cosa sta facendo?",
 "Che cosa le servirebbe, lì?"
-]
+],
+"fig": "<img src=\"img/linea.jpg\" alt=\"\" style=\"width:100%;border-radius:12px;display:block\">"
 },
 {
 "id": "idee",
@@ -49,7 +52,8 @@ window.PASSI=[
 "tit": "Le idee sul tavolo",
 "q": "Ogni gruppo racconta le due idee più vive.",
 "tipo": "nessuno",
-"timer": 30
+"timer": 30,
+"fig": "<img src=\"img/book-idea.jpg\" alt=\"\" style=\"width:100%;border-radius:12px;display:block\">"
 },
 {
 "id": "insight",
@@ -57,7 +61,8 @@ window.PASSI=[
 "tit": "L’insight definitivo",
 "q": "Quando… vorrei… ma… Ad alta voce.",
 "tipo": "nessuno",
-"timer": 30
+"timer": 30,
+"fig": "<div style=\"font:400 44px/1.15 Marcellus,serif;background:#C8457F;color:#fff;border-radius:14px;padding:30px\">Quando <span style=\"opacity:.6\">…</span> vorrei <span style=\"opacity:.6\">…</span> ma <span style=\"opacity:.6\">…</span></div>"
 },
 {
 "id": "fine",
