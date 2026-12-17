@@ -70,6 +70,26 @@ window.PASSI=[
 "gruppo": 1
 },
 {
+"id": "flop-g1-1",
+"ora": "",
+"tit": "Gruppo 1 · 1 di 2",
+"q": "",
+"tipo": "nessuno",
+"timer": 0,
+"img": "flop/g1-1.jpg",
+"zitto": true
+},
+{
+"id": "flop-g1-2",
+"ora": "",
+"tit": "Gruppo 1 · 2 di 2",
+"q": "",
+"tipo": "nessuno",
+"timer": 0,
+"img": "flop/g1-2.jpg",
+"zitto": true
+},
+{
 "id": "flop-g2",
 "ora": "",
 "tit": "Gruppo 2",
