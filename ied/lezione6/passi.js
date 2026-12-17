@@ -1,0 +1,167 @@
+// I passi della lezione 6.
+window.CANALE='ied-design4-l6-3005b110d1';
+window.PASSI=[
+{
+"id": "oggi",
+"ora": "12:00",
+"tit": "Oggi",
+"q": "Ascoltate bene gli altri gruppi: tra poco uno di questi progetti sarà vostro.",
+"tipo": "nessuno",
+"timer": 0,
+"fig": "<div style=\"display:flex;align-items:center;flex-wrap:wrap;gap:4px\"><div style=\"display:inline-block;background:#E3A63A;color:#fff;border-radius:14px;padding:16px 22px;font:400 30px/1.15 Marcellus,serif\">La consegna</div><span style=\"font:400 40px Marcellus,serif;opacity:.5;padding:0 8px\">→</span><div style=\"display:inline-block;background:#E25A3F;color:#fff;border-radius:14px;padding:16px 22px;font:400 30px/1.15 Marcellus,serif\">Il flop</div><span style=\"font:400 40px Marcellus,serif;opacity:.5;padding:0 8px\">→</span><div style=\"display:inline-block;background:#C8457F;color:#fff;border-radius:14px;padding:16px 22px;font:400 30px/1.15 Marcellus,serif\">Lo scambio</div><span style=\"font:400 40px Marcellus,serif;opacity:.5;padding:0 8px\">→</span><div style=\"display:inline-block;background:#3F72C4;color:#fff;border-radius:14px;padding:16px 22px;font:400 30px/1.15 Marcellus,serif\">Il furto</div><span style=\"font:400 40px Marcellus,serif;opacity:.5;padding:0 8px\">→</span><div style=\"display:inline-block;background:#3EA377;color:#fff;border-radius:14px;padding:16px 22px;font:400 30px/1.15 Marcellus,serif\">La versione 2</div></div>"
+},
+{
+"id": "consegna",
+"ora": "12:00",
+"tit": "La vostra consegna",
+"q": "Dieci minuti a gruppo. Ordine: gruppo 2, gruppo 1, gruppo 3, gruppo 4.",
+"tipo": "nessuno",
+"timer": 50,
+"domande": [
+"L’insight, in una frase.",
+"I dati: tre numeri e una frase vera di una persona.",
+"Il concept, in due righe.",
+"Un’immagine che lo fa vedere.",
+"Che cosa non sapete ancora."
+]
+},
+{
+"id": "flop",
+"ora": "12:50",
+"tit": "Fuck Up Night · costruite il flop",
+"q": "La campagna peggiore possibile per il vostro brief. Fatela male apposta, ma fatela bene.",
+"tipo": "nessuno",
+"timer": 40,
+"domande": [
+"Sbagliate il tono: la predica, il giudizio, la paura, il professore che spiega.",
+"Sbagliate il canale e il testimonial.",
+"Violate almeno un vincolo del brief."
+],
+"fig": "<div style=\"background:#fff;border-left:8px solid #E25A3F;border-radius:12px;padding:16px 20px;font:400 26px/1.25 Marcellus,serif;max-width:820px\"><span style=\"font:500 12px DM Mono,monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.6;display:block;margin-bottom:6px\">Alla fine avete</span>Un poster o un post della campagna, e la sua frase.</div>"
+},
+{
+"id": "pausa1",
+"ora": "13:30",
+"tit": "Pausa",
+"q": "Quindici minuti.",
+"tipo": "nessuno",
+"timer": 15
+},
+{
+"id": "serata",
+"ora": "13:45",
+"tit": "Fuck Up Night · la serata",
+"q": "Raccontate il vostro flop come se fosse successo davvero. Cinque minuti a gruppo.",
+"tipo": "nessuno",
+"timer": 25,
+"domande": [
+"Che cosa abbiamo fatto.",
+"Che cosa è successo.",
+"Che cosa abbiamo imparato."
+]
+},
+{
+"id": "voto",
+"ora": "14:10",
+"tit": "Il flop più disastroso",
+"q": "Votate dal telefono: scrivete solo il numero del gruppo.",
+"tipo": "nuvola",
+"timer": 3,
+"ph": "1, 2, 3 o 4"
+},
+{
+"id": "mai",
+"ora": "14:13",
+"tit": "Cosa non fare mai",
+"q": "Dal vostro flop, una cosa da non fare mai. Mandatela dal telefono.",
+"tipo": "frasi",
+"timer": 7,
+"ph": "gruppo N: non fare mai…"
+},
+{
+"id": "scambio",
+"ora": "14:20",
+"tit": "Lo scambio",
+"q": "Passate il vostro progetto al gruppo accanto.",
+"tipo": "nessuno",
+"timer": 10,
+"fig": "<div style=\"display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:16px\"><div style=\"display:inline-block;background:#C8457F;color:#fff;border-radius:14px;padding:16px 22px;font:400 30px/1.15 Marcellus,serif\">Gruppo 1</div><span style=\"font:400 40px Marcellus,serif;opacity:.5;padding:0 8px\">→</span><div style=\"display:inline-block;background:#3F72C4;color:#fff;border-radius:14px;padding:16px 22px;font:400 30px/1.15 Marcellus,serif\">Gruppo 2</div><span style=\"font:400 40px Marcellus,serif;opacity:.5;padding:0 8px\">→</span><div style=\"display:inline-block;background:#E3A63A;color:#fff;border-radius:14px;padding:16px 22px;font:400 30px/1.15 Marcellus,serif\">Gruppo 3</div><span style=\"font:400 40px Marcellus,serif;opacity:.5;padding:0 8px\">→</span><div style=\"display:inline-block;background:#3EA377;color:#fff;border-radius:14px;padding:16px 22px;font:400 30px/1.15 Marcellus,serif\">Gruppo 4</div><span style=\"font:400 40px Marcellus,serif;opacity:.5;padding:0 8px\">→</span><div style=\"display:inline-block;background:#C8457F;color:#fff;border-radius:14px;padding:16px 22px;font:400 30px/1.15 Marcellus,serif\">Gruppo 1</div></div><div style=\"font:500 13px DM Mono,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.65\">Il gruppo 1 rifà il progetto del gruppo 2 · il 2 quello del 3 · il 3 quello del 4 · il 4 quello dell’1</div>",
+"domande": [
+"Il pacco: insight, dati, concept, immagine, cosa non fare mai.",
+"Un inviato resta cinque minuti con il nuovo gruppo per rispondere alle domande, poi torna a casa."
+]
+},
+{
+"id": "rifare",
+"ora": "14:30",
+"tit": "Rifate il progetto degli altri",
+"q": "L’insight e i dati restano. Tutto il resto si può cambiare.",
+"tipo": "nessuno",
+"timer": 90,
+"domande": [
+"Fate la versione che loro non hanno osato fare.",
+"I creativi fanno; gli strategici tengono il legame con i dati."
+],
+"fig": "<div style=\"background:#fff;border-left:8px solid #E25A3F;border-radius:12px;padding:16px 20px;font:400 26px/1.25 Marcellus,serif;max-width:820px\"><span style=\"font:500 12px DM Mono,monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.6;display:block;margin-bottom:6px\">Alla fine avete</span>Un’immagine chiave (disegno, collage, foto, IA) · una frase · il punto in cui la persona incontra la campagna.</div>"
+},
+{
+"id": "pausa2",
+"ora": "16:00",
+"tit": "Pausa",
+"q": "Quindici minuti.",
+"tipo": "nessuno",
+"timer": 15
+},
+{
+"id": "rovescio",
+"ora": "16:15",
+"tit": "La restituzione rovesciata",
+"q": "Presentate il progetto degli altri, rifatto da voi. Cinque minuti a gruppo.",
+"tipo": "frasi",
+"timer": 30,
+"ph": "gruppo N: rubiamo…",
+"domande": [
+"Il gruppo originale ascolta, senza difendersi.",
+"Alla fine dice una cosa sola: che cosa ruba. E la manda da qui."
+]
+},
+{
+"id": "rilancio",
+"ora": "16:45",
+"tit": "Il furto e il rilancio",
+"q": "Tornate al vostro progetto e rifatelo con quello che avete rubato.",
+"tipo": "nessuno",
+"timer": 60,
+"fig": "<div style=\"background:#fff;border-left:8px solid #E25A3F;border-radius:12px;padding:16px 20px;font:400 26px/1.25 Marcellus,serif;max-width:820px\"><span style=\"font:500 12px DM Mono,monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.6;display:block;margin-bottom:6px\">Alla fine avete</span>La versione 2 del vostro concept: immagine chiave, frase, punto di contatto.</div>"
+},
+{
+"id": "v2",
+"ora": "17:45",
+"tit": "La versione 2",
+"q": "Mandate la frase della vostra versione 2, poi mostrate l’immagine.",
+"tipo": "frasi",
+"timer": 8,
+"ph": "gruppo N: …"
+},
+{
+"id": "gennaio",
+"ora": "17:53",
+"tit": "Per l’8 gennaio",
+"q": "Portate:",
+"tipo": "nessuno",
+"timer": 7,
+"domande": [
+"La versione 2 del concept, con immagine, frase e punto di contatto.",
+"La mappa A3 del progetto.",
+"Cinque minuti a gruppo per presentarla."
+]
+}
+];
+window.CHIARE=["Sensitivity","Feeling","Ecstasy","Enchantment","Loosing control","Dream","Freedom","Awkward","Truth","Bodies","Hybridization","Non-human","Cyborg","Transformation","Care","Organisms","Migration","Desire","Joy","Identities","Myths","Celebrations","Foreigner","Rebellion","Play","Multiple temporalities","World building","Imagination","Collective rituals","Collective memories","Reparation","Adaptability","Disruption","Counter-narratives","Agency","Togetherness","Interdependence","Commoning practices","Ethics","Peace","Urban rituals","Activism","Ecosystems"];
+window.SCURE=["Surveillance","Data extraction","Deepfake","Post-truth","Profiling","Desire engineering","Disorientation","Simulation","Hallucination","Hyperobjects","Technographies","Hyper production","Biohacking","Mob / Herd","Xenophobia","Conspiracy"];
+window.manda=function(o){return fetch('https://ntfy.sh/'+CANALE,{method:'POST',body:JSON.stringify(o)})};
+window.ascolta=function(cb){
+  // prima la storia delle ultime ore, poi il flusso dal vivo
+  fetch('https://ntfy.sh/'+CANALE+'/json?poll=1&since=6h').then(r=>r.text()).then(t=>{t.split('\n').forEach(l=>{try{const m=JSON.parse(l);if(m.event==='message')cb(JSON.parse(m.message),m)}catch(e){}})}).catch(()=>{}).finally(()=>{
+    let es;function apri(){es=new EventSource('https://ntfy.sh/'+CANALE+'/sse');es.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.event==='message')cb(JSON.parse(m.message),m)}catch(x){}};es.onerror=()=>{es.close();setTimeout(apri,3000)}}apri()});
+};
