@@ -2,19 +2,10 @@
 window.CANALE='ied-design4-l6-3005b110d1';
 window.PASSI=[
 {
-"id": "oggi",
-"ora": "12:00",
-"tit": "Oggi",
-"q": "Ascoltate bene gli altri gruppi: tra poco uno di questi progetti sarà vostro.",
-"tipo": "nessuno",
-"timer": 0,
-"fig": "<div style=\"display:flex;align-items:center;flex-wrap:wrap;gap:4px\"><div style=\"display:inline-block;background:#E3A63A;color:#fff;border-radius:14px;padding:16px 22px;font:400 30px/1.15 Marcellus,serif\">La consegna</div><span style=\"font:400 40px Marcellus,serif;opacity:.5;padding:0 8px\">→</span><div style=\"display:inline-block;background:#E25A3F;color:#fff;border-radius:14px;padding:16px 22px;font:400 30px/1.15 Marcellus,serif\">Il flop</div><span style=\"font:400 40px Marcellus,serif;opacity:.5;padding:0 8px\">→</span><div style=\"display:inline-block;background:#C8457F;color:#fff;border-radius:14px;padding:16px 22px;font:400 30px/1.15 Marcellus,serif\">Lo scambio</div><span style=\"font:400 40px Marcellus,serif;opacity:.5;padding:0 8px\">→</span><div style=\"display:inline-block;background:#3F72C4;color:#fff;border-radius:14px;padding:16px 22px;font:400 30px/1.15 Marcellus,serif\">Il furto</div><span style=\"font:400 40px Marcellus,serif;opacity:.5;padding:0 8px\">→</span><div style=\"display:inline-block;background:#3EA377;color:#fff;border-radius:14px;padding:16px 22px;font:400 30px/1.15 Marcellus,serif\">La versione 2</div></div>"
-},
-{
 "id": "consegna",
 "ora": "12:00",
 "tit": "La vostra consegna",
-"q": "Dieci minuti a gruppo. Ordine: gruppo 2, gruppo 1, gruppo 3, gruppo 4.",
+"q": "Dieci minuti a gruppo: gruppo 2, gruppo 1, gruppo 3, gruppo 4. Ascoltate bene gli altri: tra poco uno di questi progetti sarà vostro.",
 "tipo": "nessuno",
 "timer": 50,
 "domande": [
@@ -22,8 +13,18 @@ window.PASSI=[
 "I dati: tre numeri e una frase vera di una persona.",
 "Il concept, in due righe.",
 "Un’immagine che lo fa vedere.",
-"Che cosa non sapete ancora."
+"Che cosa non sapete ancora.",
+"Gruppo 3: anche le risposte di almeno tre farmacie e la mappa del 2 dicembre."
 ]
+},
+{
+"id": "oggi",
+"ora": "12:50",
+"tit": "Il resto della giornata",
+"q": "Da qui in poi si lavora così.",
+"tipo": "nessuno",
+"timer": 0,
+"fig": "<div style=\"display:flex;align-items:center;flex-wrap:wrap;gap:4px\"><div style=\"display:inline-block;background:#E3A63A;color:#fff;border-radius:14px;padding:16px 22px;font:400 30px/1.15 Marcellus,serif\">La consegna</div><span style=\"font:400 40px Marcellus,serif;opacity:.5;padding:0 8px\">→</span><div style=\"display:inline-block;background:#E25A3F;color:#fff;border-radius:14px;padding:16px 22px;font:400 30px/1.15 Marcellus,serif\">Il flop</div><span style=\"font:400 40px Marcellus,serif;opacity:.5;padding:0 8px\">→</span><div style=\"display:inline-block;background:#C8457F;color:#fff;border-radius:14px;padding:16px 22px;font:400 30px/1.15 Marcellus,serif\">Lo scambio</div><span style=\"font:400 40px Marcellus,serif;opacity:.5;padding:0 8px\">→</span><div style=\"display:inline-block;background:#3F72C4;color:#fff;border-radius:14px;padding:16px 22px;font:400 30px/1.15 Marcellus,serif\">Il furto</div><span style=\"font:400 40px Marcellus,serif;opacity:.5;padding:0 8px\">→</span><div style=\"display:inline-block;background:#3EA377;color:#fff;border-radius:14px;padding:16px 22px;font:400 30px/1.15 Marcellus,serif\">La versione 2</div></div>"
 },
 {
 "id": "flop",
