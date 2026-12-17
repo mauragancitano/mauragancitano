@@ -4,17 +4,16 @@ window.PASSI=[
 {
 "id": "consegna",
 "ora": "12:00",
-"tit": "La vostra consegna",
-"q": "Dieci minuti a gruppo: gruppo 2, gruppo 1, gruppo 3, gruppo 4. Ascoltate bene gli altri: tra poco uno di questi progetti sarà vostro.",
+"tit": "Che cosa presentate oggi",
+"q": "Ogni gruppo, dieci minuti.",
 "tipo": "nessuno",
 "timer": 50,
 "domande": [
-"L’insight, in una frase.",
-"I dati: tre numeri e una frase vera di una persona.",
-"Il concept, in due righe.",
-"Un’immagine che lo fa vedere.",
-"Che cosa non sapete ancora.",
-"Gruppo 3: anche le risposte di almeno tre farmacie e la mappa del 2 dicembre."
+"Il vostro insight.",
+"Tre numeri e una frase vera, dalla vostra ricerca.",
+"Il vostro concept.",
+"Un’immagine del concept.",
+"Che cosa non sapete ancora."
 ]
 },
 {
