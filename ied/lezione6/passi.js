@@ -266,55 +266,64 @@ window.PASSI=[
 "fig": "<div style=\"background:#fff;border-left:8px solid #E25A3F;border-radius:12px;padding:16px 20px;font:400 26px/1.25 Marcellus,serif;max-width:820px\"><span style=\"font:500 12px DM Mono,monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.6;display:block;margin-bottom:6px\">Alla fine avete</span>Un’immagine chiave (disegno, collage, foto, IA) · una frase · il punto in cui la persona incontra la campagna.</div>"
 },
 {
+"id": "rovescio",
+"ora": "16:30",
+"tit": "Come l’avete rifatto",
+"q": "Presentate il progetto degli altri, rifatto da voi. Cinque minuti a gruppo.",
+"tipo": "frasi",
+"timer": 20,
+"ph": "gruppo N: ci prendiamo…",
+"domande": [
+"Chi ha ceduto il progetto ascolta, senza difendersi.",
+"Alla fine dice solo: «Questo ce lo prendiamo»."
+]
+},
+{
 "id": "pausa2",
-"ora": "16:00",
+"ora": "16:50",
 "tit": "Pausa",
 "q": "Quindici minuti.",
 "tipo": "nessuno",
 "timer": 15
 },
 {
-"id": "rovescio",
-"ora": "16:15",
-"tit": "La restituzione rovesciata",
-"q": "Presentate il progetto degli altri, rifatto da voi. Cinque minuti a gruppo.",
-"tipo": "frasi",
-"timer": 30,
-"ph": "gruppo N: rubiamo…",
-"domande": [
-"Il gruppo originale ascolta, senza difendersi.",
-"Alla fine dice una cosa sola: che cosa ruba."
-]
-},
-{
 "id": "rilancio",
-"ora": "16:45",
-"tit": "Il furto e il rilancio",
-"q": "Tornate al vostro progetto e rifatelo con quello che avete rubato.",
+"ora": "17:05",
+"tit": "Tornate al vostro progetto",
+"q": "Avete visto come lo farebbero gli altri. Adesso decidete voi.",
 "tipo": "nessuno",
-"timer": 60,
-"fig": "<div style=\"background:#fff;border-left:8px solid #E25A3F;border-radius:12px;padding:16px 20px;font:400 26px/1.25 Marcellus,serif;max-width:820px\"><span style=\"font:500 12px DM Mono,monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.6;display:block;margin-bottom:6px\">Alla fine avete</span>La versione 2 del vostro concept: immagine chiave, frase, punto di contatto.</div>"
+"timer": 35,
+"domande": [
+"Che cosa prendete dalla loro versione.",
+"Che cosa tenete della vostra.",
+"Che cosa cambiate."
+],
+"fig": "<div style=\"background:#fff;border-left:8px solid #E25A3F;border-radius:12px;padding:16px 20px;font:400 26px/1.25 Marcellus,serif;max-width:820px\"><span style=\"font:500 12px DM Mono,monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.6;display:block;margin-bottom:6px\">Alla fine avete</span>La versione 2 del vostro concept: una frase e un’immagine, anche solo schizzata.</div>"
 },
 {
 "id": "v2",
-"ora": "17:45",
+"ora": "17:40",
 "tit": "La versione 2",
-"q": "Dite la frase della vostra versione 2, poi mostrate l’immagine.",
+"q": "Tre minuti a gruppo: la frase, l’immagine e che cosa è cambiato.",
 "tipo": "frasi",
-"timer": 8,
-"ph": "gruppo N: …"
+"timer": 12,
+"ph": "gruppo N: prima era… adesso è… perché…",
+"domande": [
+"«Prima era così, adesso è così, perché…»"
+]
 },
 {
 "id": "gennaio",
-"ora": "17:53",
+"ora": "17:52",
 "tit": "Per l’8 gennaio",
 "q": "Portate:",
 "tipo": "nessuno",
-"timer": 7,
+"timer": 8,
 "domande": [
-"La versione 2 del concept, con immagine, frase e punto di contatto.",
+"La versione 2 del concept, con la frase e l’immagine.",
 "La mappa A3 del progetto.",
-"Cinque minuti a gruppo per presentarla."
+"Cinque minuti a gruppo per presentarla.",
+"Gruppo 4: prepariamo insieme il focus group con Save the Children."
 ]
 }
 ];
