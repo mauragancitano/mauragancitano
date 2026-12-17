@@ -386,6 +386,75 @@ window.PASSI=[
 "zitto": true
 },
 {
+"id": "sc-1per4",
+"ora": "",
+"tit": "Il gruppo 1 per il gruppo 4",
+"q": "Come hanno rifatto il progetto.",
+"tipo": "nessuno",
+"timer": 5,
+"gruppo": 1
+},
+{
+"id": "sc-1per4-1",
+"ora": "",
+"tit": "Gruppo 1 per il 4 · 1 di 6",
+"q": "",
+"tipo": "nessuno",
+"timer": 0,
+"img": "scambio/g1per4-1.jpg",
+"zitto": true
+},
+{
+"id": "sc-1per4-2",
+"ora": "",
+"tit": "Gruppo 1 per il 4 · 2 di 6",
+"q": "",
+"tipo": "nessuno",
+"timer": 0,
+"img": "scambio/g1per4-2.jpg",
+"zitto": true
+},
+{
+"id": "sc-1per4-3",
+"ora": "",
+"tit": "Gruppo 1 per il 4 · 3 di 6",
+"q": "",
+"tipo": "nessuno",
+"timer": 0,
+"img": "scambio/g1per4-3.jpg",
+"zitto": true
+},
+{
+"id": "sc-1per4-4",
+"ora": "",
+"tit": "Gruppo 1 per il 4 · 4 di 6",
+"q": "",
+"tipo": "nessuno",
+"timer": 0,
+"img": "scambio/g1per4-4.jpg",
+"zitto": true
+},
+{
+"id": "sc-1per4-5",
+"ora": "",
+"tit": "Gruppo 1 per il 4 · 5 di 6",
+"q": "",
+"tipo": "nessuno",
+"timer": 0,
+"img": "scambio/g1per4-5.jpg",
+"zitto": true
+},
+{
+"id": "sc-1per4-6",
+"ora": "",
+"tit": "Gruppo 1 per il 4 · 6 di 6",
+"q": "",
+"tipo": "nessuno",
+"timer": 0,
+"img": "scambio/g1per4-6.jpg",
+"zitto": true
+},
+{
 "id": "pausa2",
 "ora": "16:50",
 "tit": "Pausa",
