@@ -268,14 +268,14 @@ window.PASSI=[
 {
 "id": "rovescio",
 "ora": "16:30",
-"tit": "Come l’avete rifatto",
-"q": "Presentate il progetto degli altri, rifatto da voi. Cinque minuti a gruppo.",
-"tipo": "frasi",
+"tit": "Presentate il lavoro",
+"q": "Mostrate come avete rifatto il progetto dell’altro gruppo. Cinque minuti a gruppo.",
+"tipo": "nessuno",
 "timer": 20,
-"ph": "gruppo N: ci prendiamo…",
 "domande": [
-"Chi ha ceduto il progetto ascolta, senza difendersi.",
-"Alla fine dice solo: «Questo ce lo prendiamo»."
+"Il gruppo 1 presenta il progetto del 4, il 4 quello dell’1.",
+"Il gruppo 2 presenta il progetto del 3, il 3 quello del 2.",
+"Dopo ogni presentazione, l’altro gruppo dice quale idea gli piace e vuole usare."
 ]
 },
 {
@@ -289,41 +289,38 @@ window.PASSI=[
 {
 "id": "rilancio",
 "ora": "17:05",
-"tit": "Tornate al vostro progetto",
-"q": "Avete visto come lo farebbero gli altri. Adesso decidete voi.",
+"tit": "Riprendete il vostro progetto",
+"q": "Avete 35 minuti.",
 "tipo": "nessuno",
 "timer": 35,
 "domande": [
-"Che cosa prendete dalla loro versione.",
-"Che cosa tenete della vostra.",
-"Che cosa cambiate."
-],
-"fig": "<div style=\"background:#fff;border-left:8px solid #E25A3F;border-radius:12px;padding:16px 20px;font:400 26px/1.25 Marcellus,serif;max-width:820px\"><span style=\"font:500 12px DM Mono,monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.6;display:block;margin-bottom:6px\">Alla fine avete</span>La versione 2 del vostro concept: una frase e un’immagine, anche solo schizzata.</div>"
+"Miglioratelo usando almeno un’idea dell’altro gruppo.",
+"Alla fine dovete avere una frase e un’immagine. Va bene anche uno schizzo."
+]
 },
 {
 "id": "v2",
 "ora": "17:40",
-"tit": "La versione 2",
-"q": "Tre minuti a gruppo: la frase, l’immagine e che cosa è cambiato.",
-"tipo": "frasi",
+"tit": "Mostrate il vostro progetto",
+"q": "Tre minuti a gruppo.",
+"tipo": "nessuno",
 "timer": 12,
-"ph": "gruppo N: prima era… adesso è… perché…",
 "domande": [
-"«Prima era così, adesso è così, perché…»"
+"Fate vedere la frase e l’immagine.",
+"Dite che cosa avete cambiato e perché."
 ]
 },
 {
 "id": "gennaio",
 "ora": "17:52",
 "tit": "Per l’8 gennaio",
-"q": "Portate:",
+"q": "Ci vediamo venerdì 8 gennaio, dalle 9 alle 15.",
 "tipo": "nessuno",
-"timer": 8,
+"timer": 0,
 "domande": [
-"La versione 2 del concept, con la frase e l’immagine.",
-"La mappa A3 del progetto.",
-"Cinque minuti a gruppo per presentarla.",
-"Gruppo 4: prepariamo insieme il focus group con Save the Children."
+"Ogni gruppo mi racconta a che punto è.",
+"Poi prepariamo il focus group con il gruppo 4.",
+"Se volete mandarmi qualcosa prima, meglio: info@tlon.it"
 ]
 }
 ];
