@@ -347,6 +347,45 @@ window.PASSI=[
 "zitto": true
 },
 {
+"id": "sc-4per1",
+"ora": "",
+"tit": "Il gruppo 4 per il gruppo 1",
+"q": "Come hanno rifatto il progetto.",
+"tipo": "nessuno",
+"timer": 5,
+"gruppo": 4
+},
+{
+"id": "sc-4per1-1",
+"ora": "",
+"tit": "Gruppo 4 per l’1 · 1 di 3",
+"q": "",
+"tipo": "nessuno",
+"timer": 0,
+"img": "scambio/g4per1-1.jpg",
+"zitto": true
+},
+{
+"id": "sc-4per1-2",
+"ora": "",
+"tit": "Gruppo 4 per l’1 · 2 di 3",
+"q": "",
+"tipo": "nessuno",
+"timer": 0,
+"img": "scambio/g4per1-2.jpg",
+"zitto": true
+},
+{
+"id": "sc-4per1-3",
+"ora": "",
+"tit": "Gruppo 4 per l’1 · 3 di 3",
+"q": "",
+"tipo": "nessuno",
+"timer": 0,
+"img": "scambio/g4per1-3.jpg",
+"zitto": true
+},
+{
 "id": "pausa2",
 "ora": "16:50",
 "tit": "Pausa",
