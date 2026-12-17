@@ -318,6 +318,35 @@ window.PASSI=[
 "zitto": true
 },
 {
+"id": "sc-2per3",
+"ora": "",
+"tit": "Il gruppo 2 per il gruppo 3",
+"q": "Come hanno rifatto il progetto.",
+"tipo": "nessuno",
+"timer": 5,
+"gruppo": 2
+},
+{
+"id": "sc-2per3-1",
+"ora": "",
+"tit": "Gruppo 2 per il 3 · 1 di 2",
+"q": "",
+"tipo": "nessuno",
+"timer": 0,
+"img": "scambio/g2per3-1.jpg",
+"zitto": true
+},
+{
+"id": "sc-2per3-2",
+"ora": "",
+"tit": "Gruppo 2 per il 3 · 2 di 2",
+"q": "",
+"tipo": "nessuno",
+"timer": 0,
+"img": "scambio/g2per3-2.jpg",
+"zitto": true
+},
+{
 "id": "pausa2",
 "ora": "16:50",
 "tit": "Pausa",
