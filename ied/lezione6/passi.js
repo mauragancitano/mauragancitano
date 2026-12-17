@@ -61,13 +61,154 @@ window.PASSI=[
 ]
 },
 {
-"id": "voto",
-"ora": "14:10",
+"id": "flop-g1",
+"ora": "",
+"tit": "Gruppo 1",
+"q": "ellaOne · la campagna sbagliata",
+"tipo": "nessuno",
+"timer": 5,
+"gruppo": 1
+},
+{
+"id": "flop-g2",
+"ora": "",
+"tit": "Gruppo 2",
+"q": "ellaOne · la campagna sbagliata",
+"tipo": "nessuno",
+"timer": 5,
+"gruppo": 2
+},
+{
+"id": "flop-g2-1",
+"ora": "",
+"tit": "Gruppo 2 · 1 di 5",
+"q": "",
+"tipo": "nessuno",
+"timer": 0,
+"img": "flop/g2-1.jpg",
+"zitto": true
+},
+{
+"id": "flop-g2-2",
+"ora": "",
+"tit": "Gruppo 2 · 2 di 5",
+"q": "",
+"tipo": "nessuno",
+"timer": 0,
+"img": "flop/g2-2.jpg",
+"zitto": true
+},
+{
+"id": "flop-g2-3",
+"ora": "",
+"tit": "Gruppo 2 · 3 di 5",
+"q": "",
+"tipo": "nessuno",
+"timer": 0,
+"img": "flop/g2-3.jpg",
+"zitto": true
+},
+{
+"id": "flop-g2-4",
+"ora": "",
+"tit": "Gruppo 2 · 4 di 5",
+"q": "",
+"tipo": "nessuno",
+"timer": 0,
+"img": "flop/g2-4.jpg",
+"zitto": true
+},
+{
+"id": "flop-g2-5",
+"ora": "",
+"tit": "Gruppo 2 · 5 di 5",
+"q": "",
+"tipo": "nessuno",
+"timer": 0,
+"img": "flop/g2-5.jpg",
+"zitto": true
+},
+{
+"id": "flop-g3",
+"ora": "",
+"tit": "Gruppo 3",
+"q": "ellaOne · la campagna sbagliata",
+"tipo": "nessuno",
+"timer": 5,
+"gruppo": 3
+},
+{
+"id": "flop-g3-1",
+"ora": "",
+"tit": "Gruppo 3 · 1 di 3",
+"q": "",
+"tipo": "nessuno",
+"timer": 0,
+"img": "flop/g3-1.jpg",
+"zitto": true
+},
+{
+"id": "flop-g3-2",
+"ora": "",
+"tit": "Gruppo 3 · 2 di 3",
+"q": "",
+"tipo": "nessuno",
+"timer": 0,
+"img": "flop/g3-2.jpg",
+"zitto": true
+},
+{
+"id": "flop-g3-3",
+"ora": "",
+"tit": "Gruppo 3 · 3 di 3",
+"q": "",
+"tipo": "nessuno",
+"timer": 0,
+"img": "flop/g3-3.jpg",
+"zitto": true
+},
+{
+"id": "flop-g4",
+"ora": "",
+"tit": "Gruppo 4",
+"q": "Save the Children · la campagna sbagliata",
+"tipo": "nessuno",
+"timer": 5,
+"gruppo": 4
+},
+{
+"id": "flop-g4-1",
+"ora": "",
+"tit": "Gruppo 4 · 1 di 2",
+"q": "",
+"tipo": "nessuno",
+"timer": 0,
+"img": "flop/g4-1.jpg",
+"zitto": true
+},
+{
+"id": "flop-g4-2",
+"ora": "",
+"tit": "Gruppo 4 · 2 di 2",
+"q": "",
+"tipo": "nessuno",
+"timer": 0,
+"img": "flop/g4-2.jpg",
+"zitto": true
+},
+{
+"id": "voto-flop",
+"ora": "",
 "tit": "Il flop più disastroso",
-"q": "Votate dal telefono: scrivete solo il numero del gruppo.",
-"tipo": "nuvola",
-"timer": 3,
-"ph": "1, 2, 3 o 4"
+"q": "Votate dal telefono. Un voto a testa.",
+"tipo": "voto",
+"timer": 0,
+"opzioni": [
+"Gruppo 1",
+"Gruppo 2",
+"Gruppo 3",
+"Gruppo 4"
+]
 },
 {
 "id": "mai",

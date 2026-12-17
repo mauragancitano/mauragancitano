@@ -28,18 +28,25 @@ a{color:inherit}
   <button id="b" type="submit">Manda</button>
   <div class="ok" id="ok"></div>
 </form>
+<div id="voti" hidden><div id="vb" style="display:grid;grid-template-columns:1fr 1fr;gap:12px"></div><div class="ok" id="vok" role="status"></div></div>
 <div class="guarda" id="guarda" hidden>Guarda lo schermo.</div>
 <div class="vostri"><div class="mono">La pagina del vostro gruppo</div><div class="gg"><a href="../gruppo1/index.html" style="--c:#C8457F">Gruppo 1</a><a href="../gruppo2/index.html" style="--c:#3F72C4">Gruppo 2</a><a href="../gruppo3/index.html" style="--c:#E3A63A">Gruppo 3</a><a href="../gruppo4/index.html" style="--c:#3EA377">Gruppo 4</a></div></div>
 <style>.vostri{margin-top:28px;padding-top:18px;border-top:1px solid rgba(0,0,0,.12)}.vostri .gg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.vostri a{display:block;text-align:center;padding:16px 8px;border-radius:14px;background:var(--c);color:#fff;font-weight:600;font-size:18px;text-decoration:none}</style>
 
 <p class="mono" style="margin-top:30px">Le risposte compaiono sullo schermo dell'aula, senza nome se non lo scrivi. <a href="../tavolo.html">Il tavolo da gioco</a> · <a href="../">Il corso</a></p>
-<script src="passi.js?v=l6c"></script>
+<script src="passi.js?v=l6d"></script>
 <script>
 (function(){
   const $=s=>document.querySelector(s);let cur=null;
   try{$('#g').value=localStorage.getItem('l6-g')||''}catch(e){}
-  function mostra(id){const p=PASSI.find(x=>x.id===id);if(!p)return;cur=p;$('#tit').textContent=p.tit;$('#q').textContent=p.q;$('#ora').textContent=p.ora;
-    const si=p.tipo!=='nessuno';$('#f').hidden=!si;$('#guarda').hidden=si;$('#t').placeholder=p.ph||'';$('#t').value='';$('#ok').textContent='';
+  let io=null,votato={};try{io=localStorage.getItem('l6-d');votato=JSON.parse(localStorage.getItem('l6-voti')||'{}')}catch(e){}
+  if(!io){io=Math.random().toString(36).slice(2)+Date.now().toString(36);try{localStorage.setItem('l6-d',io)}catch(e){}}
+  const CG=['#C8457F','#3F72C4','#E3A63A','#3EA377'];
+  function schede(p){const z=$('#vb'),gia=votato[p.id];z.innerHTML='';$('#vok').textContent=gia?'Hai votato: '+p.opzioni[gia-1]+'.':'';
+    p.opzioni.forEach((o,k)=>{const b=document.createElement('button');b.type='button';b.textContent=o;b.style.cssText='margin:0;padding:30px 8px;color:#fff;background:'+CG[k];b.disabled=!!gia;if(gia===k+1)b.style.opacity=1;
+      b.onclick=()=>{[...z.children].forEach(x=>x.disabled=true);$('#vok').textContent='Invio…';manda({k:'v',s:p.id,d:io,n:k+1}).then(r=>{if(!r.ok)throw 0;votato[p.id]=k+1;try{localStorage.setItem('l6-voti',JSON.stringify(votato))}catch(e){}if(cur===p)schede(p)}).catch(()=>{if(cur!==p)return;schede(p);$('#vok').textContent='Non è partito: riprova tra qualche secondo.'})};z.appendChild(b)})}
+  function mostra(id){const p=PASSI.find(x=>x.id===id);if(!p)return;cur=p;$('#tit').textContent=p.tit;$('#q').textContent=p.q;$('#ora').textContent=p.ora||'Fuck Up Night';
+    const voto=p.tipo==='voto';$('#voti').hidden=!voto;if(voto)schede(p);const si=p.tipo!=='nessuno'&&!voto;$('#f').hidden=!si;$('#guarda').hidden=si||voto;$('#t').placeholder=p.ph||'';$('#t').value='';$('#ok').textContent='';
     $('#t').style.minHeight=p.tipo==='nuvola'?'56px':'96px'}
   mostra(PASSI[0].id);
   ascolta(o=>{if(o.k==='s')mostra(o.s)});
