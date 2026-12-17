@@ -220,7 +220,7 @@ window.PASSI=[
 "id": "voto-flop",
 "ora": "",
 "tit": "Il flop più disastroso",
-"q": "Votate dal telefono. Un voto a testa.",
+"q": "Alzate la mano. Un voto a testa.",
 "tipo": "voto",
 "timer": 0,
 "opzioni": [
@@ -234,7 +234,7 @@ window.PASSI=[
 "id": "mai",
 "ora": "14:13",
 "tit": "Cosa non fare mai",
-"q": "Dal vostro flop, una cosa da non fare mai. Mandatela dal telefono.",
+"q": "Dal vostro flop, una cosa da non fare mai. Ditela, la scriviamo qui.",
 "tipo": "frasi",
 "timer": 7,
 "ph": "gruppo N: non fare mai…"
@@ -283,7 +283,7 @@ window.PASSI=[
 "ph": "gruppo N: rubiamo…",
 "domande": [
 "Il gruppo originale ascolta, senza difendersi.",
-"Alla fine dice una cosa sola: che cosa ruba. E la manda da qui."
+"Alla fine dice una cosa sola: che cosa ruba."
 ]
 },
 {
@@ -299,7 +299,7 @@ window.PASSI=[
 "id": "v2",
 "ora": "17:45",
 "tit": "La versione 2",
-"q": "Mandate la frase della vostra versione 2, poi mostrate l’immagine.",
+"q": "Dite la frase della vostra versione 2, poi mostrate l’immagine.",
 "tipo": "frasi",
 "timer": 8,
 "ph": "gruppo N: …"

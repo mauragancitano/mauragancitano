@@ -103,7 +103,7 @@ body.piena main{grid-column:1/3;grid-row:2/4;padding:10px 16px;overflow:hidden;m
   <div class="sx"><span class="timer" id="timer"></span><button class="btn v" id="tbtn" type="button" hidden>Avvia</button><a class="btn v" href="../" target="_blank">Il corso</a></div>
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="passi.js?v=l6f"></script>
+<script src="passi.js?v=l6g"></script>
 <script>
 (function(){
   const $=s=>document.querySelector(s);
@@ -126,11 +126,14 @@ body.piena main{grid-column:1/3;grid-row:2/4;padding:10px 16px;overflow:hidden;m
     if(p.tavolo){const a=document.createElement('a');a.className='btn';a.href='../tavolo.html';a.target='_blank';a.textContent='Apri il memory sul tavolo';a.style.marginBottom='14px';m.appendChild(a)}
     if(p.fig){const f=document.createElement('div');f.className='figp';f.innerHTML=p.fig;m.appendChild(f)}
     if(p.domande){const d=document.createElement('ol');d.className='domande';d.innerHTML=p.domande.map(x=>`<li>${x}</li>`).join('');m.appendChild(d)}
-    const zona=document.createElement('div');zona.id='zona';m.appendChild(zona);disegna()}
+    const zona=document.createElement('div');zona.id='zona';m.appendChild(zona);disegna();
+    if(p.tipo==='frasi'){const fo=document.createElement('form');fo.style.cssText='display:flex;gap:10px;max-width:900px;margin-top:16px';fo.innerHTML='<input aria-label="Scrivi una frase" style="flex:1;font:inherit;font-size:22px;padding:12px 14px;border-radius:10px;border:1.5px solid rgba(27,23,17,.3);background:#fff" maxlength="280"><button class="btn">Aggiungi</button>';
+      fo.firstChild.placeholder=p.ph||'';fo.onsubmit=e=>{e.preventDefault();const v=fo.firstChild.value.trim();if(!v)return;R[p.id].push({t:v,g:''});fo.firstChild.value='';disegna()};m.appendChild(fo)}}
   function disegna(){const p=PASSI[i],z=$('#zona');if(!z)return;const rr=R[p.id];
-    if(p.tipo==='voto'){const vv=Object.values(V[p.id]||{}),c=p.opzioni.map((_,k)=>vv.filter(x=>x===k+1).length),mx=Math.max(1,...c);z.className='voti';
+    if(p.tipo==='voto'){const MK='l6-mano-'+p.id;let mano=[];try{mano=JSON.parse(localStorage.getItem(MK)||'[]')}catch(e){}const salva=()=>{try{localStorage.setItem(MK,JSON.stringify(mano))}catch(e){}disegna()};const vv=Object.values(V[p.id]||{}).concat(mano),c=p.opzioni.map((_,k)=>vv.filter(x=>x===k+1).length),mx=Math.max(1,...c);z.className='voti';mostraVoti=true;
       z.innerHTML=p.opzioni.map((o,k)=>`<div class="r" style="--c:${CG[k]}"><span>${esc(o)}</span><span class="b"><i style="width:${mostraVoti?100*c[k]/mx:0}%"></i></span><span>${mostraVoti?c[k]:''}</span></div>`).join('');
-      const b=document.createElement('button');b.className='btn';b.type='button';b.style.alignSelf='flex-start';b.textContent=mostraVoti?'Nascondi i risultati':'Mostra i risultati';b.onclick=()=>{mostraVoti=!mostraVoti;disegna()};z.appendChild(b);
+      [...z.querySelectorAll('.r')].forEach((r,k)=>{r.style.cursor='pointer';r.onclick=()=>{mano.push(k+1);salva()}});
+      const b=document.createElement('button');b.className='btn v';b.type='button';b.style.alignSelf='flex-start';b.textContent='Togli l’ultimo voto';b.disabled=!mano.length;b.onclick=()=>{mano.pop();salva()};z.appendChild(b);
       $('#n').textContent=vv.length===1?'1 voto':vv.length+' voti';return}
     if(p.tipo==='nuvola'){const cnt={};rr.forEach(r=>{if(r.claude)return;const w=r.t.trim().toLowerCase();cnt[w]=(cnt[w]||0)+1});const max=Math.max(1,...Object.values(cnt));
       if(F[p.id]&&F[p.id].length){reteDi(z,F[p.id],cnt,max)}
